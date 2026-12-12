@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano inclinado — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Inclina una rampa de laboratorio arrastrando su extremo y mira cómo se reparte el peso: Px = P · sen α y Py = P · cos α, la normal, el rozamiento, el ángulo límite (tan α = μe) y la subida y bajada de un bloque.">
+    <link rel="canonical" href="https://simulaciencia.es/simulaciones/plano-inclinado/">
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css?v=1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-plano-inclinado"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-descomponer">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-plano-inclinado-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#1f5d8c" stroke="#071a2b" stroke-width="2.4"/><path d="M6 32H34V12Z" fill="#cfdceb" stroke="#071a2b" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 32a9 9 0 0 0-.6-4" fill="none" stroke="#ffd84a" stroke-width="2.2"/><rect x="21" y="14" width="9" height="7" rx="1.5" transform="rotate(-35 25 18)" fill="#d9a868" stroke="#071a2b" stroke-width="1.3"/></svg>
+            <h1>Plano inclinado</h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Modo">
+            <button type="button" class="carril-btn" data-modo="descomponer" role="tab" aria-selected="true">Descomponer el peso</button>
+            <button type="button" class="carril-btn" data-modo="desliza" role="tab" aria-selected="false">¿Cuándo desliza?</button>
+            <button type="button" class="carril-btn" data-modo="subir" role="tab" aria-selected="false">Subir y bajar</button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: superficie · frase · acción ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label" id="lab-sup">Superficie</span>
+        <div class="carril superficies" role="radiogroup" aria-labelledby="lab-sup">
+            <button type="button" class="carril-btn" data-sup="lisa" role="radio" aria-checked="false"><span class="punto" style="--c:#b79cff"></span><span class="solo-ancho">Sin rozamiento</span><span class="solo-movil">Liso</span></button>
+            <button type="button" class="carril-btn" data-sup="madera" role="radio" aria-checked="false"><span class="punto" style="--c:#d9a868"></span>Madera</button>
+            <button type="button" class="carril-btn" data-sup="goma" role="radio" aria-checked="true"><span class="punto" style="--c:#3b3f45"></span>Goma</button>
+            <button type="button" class="carril-btn" data-sup="misterio" role="radio" aria-checked="false"><span class="punto punto-misterio" style="--c:#2f8f83">?</span>Misteriosa</button>
+        </div>
+        <p id="frase" class="sus-info" aria-live="off"></p>
+        <div class="acciones-sim">
+            <button id="btn-accion" type="button" class="boton-suelto boton-accion"><span class="txt-accion">▶ Soltar el bloque</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- Asa del extremo alto de la rampa: también se puede mover con el teclado -->
+                <div id="asa" class="asa-rampa" role="slider" tabindex="0" aria-label="Extremo alto de la rampa: arrástralo para cambiar el ángulo" aria-valuemin="0" aria-valuemax="90" aria-valuenow="30" aria-valuetext="30 grados"></div>
+                <!-- Mandos, en la tarjeta de abajo a la izquierda -->
+                <div id="mandos" class="mandos-lienzo mandos-plano">
+                    <div class="bloque-sl bloque-ang">
+                        <div class="fila-slider"><label for="sl-ang">Ángulo α</label><span class="valor-slider valor-ang"><input type="text" inputmode="decimal" id="in-ang" value="30" maxlength="5" aria-label="Escribe el ángulo en grados"><span aria-hidden="true">°</span></span></div>
+                        <input type="range" id="sl-ang" min="0" max="90" step="0.5" value="30">
+                        <div class="imanes" role="group" aria-label="Ángulos exactos">
+                            <span class="iman-extremo">0°</span>
+                            <button type="button" class="iman" data-ang="30" style="--p:33.333%">30°</button>
+                            <button type="button" class="iman" data-ang="45" style="--p:50%">45°</button>
+                            <button type="button" class="iman" data-ang="60" style="--p:66.667%">60°</button>
+                            <span class="iman-extremo iman-fin">90°</span>
+                        </div>
+                    </div>
+                    <div class="bloque-sl bloque-masa">
+                        <div class="fila-slider"><label for="sl-masa">Masa del bloque</label><span class="valor-slider" id="val-masa">2,0 kg</span></div>
+                        <input type="range" id="sl-masa" min="0.5" max="10" step="0.5" value="2">
+                        <div class="slider-bounds"><span>0,5 kg</span><span>10 kg</span></div>
+                    </div>
+                    <div class="bloque-sl bloque-v0 solo-subir">
+                        <div class="fila-slider"><label for="sl-v0">Velocidad inicial</label><span class="valor-slider valor-v" id="val-v0">2,5 m/s</span></div>
+                        <input type="range" id="sl-v0" min="0" max="6" step="0.1" value="2.5">
+                    </div>
+                    <div class="bloque-sl bloque-f solo-subir">
+                        <div class="fila-slider"><label for="sl-f">Dinamómetro</label><span class="valor-slider valor-f" id="val-f">0 N</span></div>
+                        <input type="range" id="sl-f" min="0" max="60" step="0.5" value="0">
+                    </div>
+                    <div class="fila-sw no-subir">
+                        <button type="button" id="sw-desc" class="interruptor" role="switch" aria-checked="true" aria-keyshortcuts="D"><span class="pista-sw" aria-hidden="true"></span>Descomponer el peso</button>
+                        <span class="ejes-lab solo-descomponer" id="lab-ejes">Ejes</span>
+                        <div class="carril ejes solo-descomponer" role="radiogroup" aria-labelledby="lab-ejes">
+                            <button type="button" class="carril-btn" data-ejes="no" role="radio" aria-checked="false">ninguno</button>
+                            <button type="button" class="carril-btn" data-ejes="inc" role="radio" aria-checked="true">inclinados</button>
+                            <button type="button" class="carril-btn" data-ejes="hor" role="radio" aria-checked="false">horizontales</button>
+                        </div>
+                    </div>
+                    <div class="fila-tiempo">
+                        <div id="transporte" class="transporte-hueco"></div>
+                        <span class="nota-mando solo-ancho" id="nota-teclado">← → ángulo · ↑ ↓ masa</span>
+                    </div>
+                </div>
+                <button type="button" id="btn-porque" class="boton-suelto boton-porque"><span aria-hidden="true">▶</span> Ver por qué es α</button>
+                <button type="button" id="btn-ampliar" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la gráfica" title="Ampliar la gráfica">⤢</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p>Una rampa de laboratorio de <strong>1 m</strong> con un bloque. Arrastra el <strong>extremo alto</strong> (el círculo cian) para inclinarla; se queda pegada a 30°, 45° y 60°, y también puedes escribir el ángulo. El peso no cambia al inclinar: lo que cambia es <strong>cómo se reparte</strong>.</p>
+        <ul class="key-ideas">
+            <li><strong>Las fuerzas</strong>, a escala (la escala está junto al título y no cambia aunque la vista se aleje): peso P (salmón), normal N (lila) y rozamiento Fr (naranja). Las <strong>componentes del peso</strong> van discontinuas: Px = P · sen α, a lo largo de la rampa, y Py = P · cos α, contra la rampa. No son fuerzas nuevas: son el mismo peso partido en dos, así que no se suman a P.</li>
+            <li><strong>Dónde se dibujan:</strong> P, N y las componentes salen del centro del bloque, para que se vea que N y Py son iguales y opuestas; el rozamiento, en la cara de contacto, donde roza. Para el movimiento del bloque (que no gira) da igual dónde se dibujen.</li>
+            <li><strong>Dos triángulos semejantes:</strong> el de la rampa (altura h, base b, largo L) y el del peso (Px, Py, P) tienen los mismos ángulos. Los lados del mismo color se corresponden: h con Px, b con Py y L con P. Por eso sen α = h / L = Px / P. «Ver por qué es α» gira el ángulo de la rampa 90°: el suelo pasa a la dirección de P y la rampa a la de Py.</li>
+            <li><strong>Casos límite</strong> para comprobar si va seno o coseno: a 0°, Px = 0 y N = P; a 90°, Px = P, N = 0 y el bloque cae libre.</li>
+            <li><strong>El rozamiento estático vale lo que haga falta</strong>, hasta un máximo μe · N. Si el bloque está quieto, el panel da el valor real y el máximo entre paréntesis. Al pasar del ángulo límite el bloque tiembla, pero solo baja al pulsar «Soltar el bloque».</li>
+            <li><strong>Ángulo límite:</strong> el bloque arranca justo al pasarlo, cuando m · g · sen α = μe · m · g · cos α, es decir, <strong>tan α = μe</strong>. La masa se va: da igual cuánto pese. Al arrancar, el rozamiento baja a μd · N y el bloque sale «de golpe».</li>
+            <li><strong>Subir y bajar:</strong> el eje x es positivo rampa arriba, y las aceleraciones llevan signo. Al subir, Px y el rozamiento frenan juntos; al bajar, el rozamiento cambia de sentido. Para saber si vuelve, se compara Px con el rozamiento estático máximo. El dinamómetro tira paralelo a la rampa, así que N sigue siendo P · cos α.</li>
+            <li><strong>La normal no es la reacción del peso:</strong> las dos actúan sobre el bloque. La reacción del peso es la fuerza con la que el bloque atrae a la Tierra.</li>
+            <li><strong>Valores orientativos</strong> (dependen del acabado): madera sobre madera, μe = 0,40 y μd = 0,30; goma sobre madera, μe = 0,80 y μd = 0,60. g = 9,8 m/s². La superficie misteriosa cambia cada vez que se abre la página.</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>¿A qué ángulo la normal vale la mitad del peso?</summary><p>N = P · cos α, y cos 60° = 0,5. A 60° la rampa «sostiene» solo la mitad del peso.</p></details>
+            <details><summary>Un bloque de 5 kg y otro de 1 kg, de la misma madera, ¿cuál desliza antes?</summary><p>Los dos a la vez: Px y el rozamiento máximo crecen igual con la masa, y el cruce queda en tan α = μe. Cámbiale la masa en «¿Cuándo desliza?» y mira la gráfica.</p></details>
+            <details><summary>Lanzas el bloque de goma rampa arriba a 30°. ¿Vuelve a bajar?</summary><p>No: tan 30° = 0,58 es menor que μe = 0,80. Cuando se para, el rozamiento estático puede con Px (9,8 N frente a 13,6 N con 2 kg) y se queda arriba.</p></details>
+            <details><summary>¿Qué fuerza hay que hacer con el dinamómetro para subir el bloque de madera a velocidad constante?</summary><p>La que iguale a Px más el rozamiento dinámico: F = P · sen α + μd · P · cos α. A 30° y con 2 kg, 9,8 + 5,1 = 14,9 N.</p></details>
+        </div>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/retos.js?v=1"></script>
+    <script src="js/fisica.js?v=1"></script>
+    <script src="js/dibujo.js?v=1"></script>
+    <script src="js/escena.js?v=1"></script>
+</body>
+</html>
