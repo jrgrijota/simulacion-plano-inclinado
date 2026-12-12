@@ -1,0 +1,167 @@
+/* ════════════════════════════════════════════════════
+   ESCENA PROPIA DE «PLANO INCLINADO»
+   Lo común (cabecera, carril, botones, paneles, retos, mandos sobre el
+   lienzo, móvil) está en css/escena-comun.css, que se carga antes.
+════════════════════════════════════════════════════ */
+[hidden] { display: none !important; }
+body:not(.modo-subir) .solo-subir,
+body.modo-subir .no-subir,
+body:not(.modo-descomponer) .solo-descomponer { display: none !important; }
+.solo-movil-b { display: none !important; }
+
+/* ── Cabecera: tres modos ── */
+.barra-sup .modos .carril-btn { padding: 0 16px; }
+
+/* ── Fila de contexto: superficie · frase · acción ── */
+body .barra-sus { min-height: 54px; gap: 10px 12px; flex-wrap: wrap; }
+.barra-sus .barra-sus-label { font-weight: 600; }
+.superficies .carril-btn { padding: 0 14px 0 10px; }
+.barra-sus .carril .punto { background: var(--c) !important; width: 14px; height: 14px; border-radius: 3px; border-color: #071a2b; }
+.barra-sus .carril .punto-misterio { display: inline-flex; align-items: center; justify-content: center; font: 700 10px system-ui, sans-serif; color: #fff; }
+body .barra-sus .sus-info { margin: 0 0 0 4px; font-size: .95rem; line-height: 1.25; min-width: 150px; flex: 1 1 300px; }
+body .barra-sus .sus-info strong { font-weight: 600; font-size: 1.02rem; color: var(--title); }
+body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(--muted); }
+.acciones-sim { display: flex; gap: 12px; margin-left: auto; }
+.acciones-sim .boton-accion { min-width: 244px; color: var(--accent) !important; font-size: 1.02rem; }
+.acciones-sim .boton-accion:disabled { opacity: .45; cursor: default; }
+.boton-accion.activo { background: #3a3410 !important; border-color: #ffd84a !important; color: #ffd84a !important; }
+body.theme-light .boton-accion.activo, body.theme-marca .boton-accion.activo { background: #fff4c2 !important; color: #6b4a00 !important; border-color: #b88a00 !important; }
+body.theme-contrast .boton-accion.activo { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+
+/* ── Interruptor (role=switch) ── */
+.interruptor {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 40px; padding: 0; border: 0; background: none;
+    color: var(--title); font: 600 .98rem var(--font-fun); cursor: pointer; white-space: nowrap;
+}
+.interruptor:disabled { opacity: .45; cursor: default; }
+.interruptor .pista-sw {
+    position: relative; flex: none; width: 46px; height: 28px; border-radius: 999px;
+    background: var(--hundido); border: 1.5px solid var(--line); transition: background .15s;
+}
+.interruptor .pista-sw::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--muted); border: 1.5px solid var(--boton-sombra); transition: left .15s, background .15s;
+}
+.interruptor[aria-checked="true"] .pista-sw { background: var(--accent); border-color: var(--accent); }
+.interruptor[aria-checked="true"] .pista-sw::after { left: 20px; background: #fff; }
+.interruptor:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+/* ── Mandos (tarjeta de abajo a la izquierda) ── */
+#mandos { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 6) calc(var(--u) * 30); align-items: start; }
+#mandos .fila-sw, #mandos .fila-tiempo { grid-column: 1 / -1; }
+.mandos-plano .fila-slider { height: calc(var(--u) * 30); align-items: center; }
+.mandos-plano .fila-slider label { font-size: calc(var(--u) * var(--l17)) !important; }
+.mandos-plano .valor-slider { font-size: calc(var(--u) * 18) !important; }
+.mandos-plano input[type="range"] { display: block; width: 100%; margin: calc(var(--u) * 6) 0 0; }
+.mandos-plano .slider-bounds { display: flex; justify-content: space-between; margin: calc(var(--u) * 4) 0 0; font-size: calc(var(--u) * var(--l15)); color: var(--muted); }
+.mandos-plano .interruptor { height: calc(var(--u) * 40); font-size: calc(var(--u) * var(--l15-5)); gap: calc(var(--u) * 10); }
+.mandos-plano .nota-mando { margin: 0; color: var(--muted); font-size: calc(var(--u) * var(--l15)); }
+.valor-ang { display: inline-flex; align-items: baseline; gap: 2px; color: #ffd84a !important; }
+body.theme-light .valor-ang, body.theme-marca .valor-ang { color: #8a5a00 !important; }
+body.theme-contrast .valor-ang { color: #ffff00 !important; }
+#in-ang {
+    width: calc(var(--u) * 70); height: calc(var(--u) * 30); padding: 0 calc(var(--u) * 6); text-align: right;
+    font: 700 calc(var(--u) * 18) var(--font-fun); color: inherit;
+    background: var(--hundido); border: 1.5px solid var(--line); border-radius: calc(var(--u) * 8);
+    -moz-appearance: textfield; appearance: textfield;
+}
+#in-ang::-webkit-outer-spin-button, #in-ang::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#in-ang:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.valor-v { color: #34e3a8 !important; }
+.valor-f { color: #ff8fd0 !important; }
+body.theme-light .valor-v, body.theme-marca .valor-v { color: #0f7a55 !important; }
+body.theme-light .valor-f, body.theme-marca .valor-f { color: #b0287f !important; }
+/* Imanes: 0° · 30° · 45° · 60° · 90° bajo la barra del ángulo (se pueden pulsar) */
+.imanes { position: relative; height: calc(var(--u) * 26); margin-top: calc(var(--u) * 2); font-size: calc(var(--u) * var(--l15)); }
+.imanes .iman-extremo { position: absolute; left: 0; top: calc(var(--u) * 3); color: var(--muted); }
+.imanes .iman-fin { left: auto; right: 0; }
+.imanes .iman {
+    position: absolute; left: calc(var(--u) * 12 + (100% - var(--u) * 24) * var(--k, 0)); top: 0; transform: translateX(-50%);
+    height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 6); border-radius: calc(var(--u) * 12);
+    border: 1px solid var(--line); background: var(--hundido); color: var(--title); cursor: pointer;
+    font: 600 calc(var(--u) * var(--l15)) system-ui, sans-serif; line-height: 1;
+}
+.imanes .iman[data-ang="30"] { --k: .3333; }
+.imanes .iman[data-ang="45"] { --k: .5; }
+.imanes .iman[data-ang="60"] { --k: .6667; }
+.imanes .iman:hover { border-color: var(--accent); }
+.imanes .iman:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.fila-sw { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.fila-sw .ejes-lab { margin-left: auto; color: var(--muted); font-size: calc(var(--u) * var(--l15-5)); }
+.fila-sw .carril.ejes { height: calc(var(--u) * 40); }
+.fila-sw .carril.ejes .carril-btn { font-size: calc(var(--u) * var(--l15)); padding: 0 calc(var(--u) * 8); }
+.fila-tiempo .nota-mando { white-space: nowrap; }
+.fila-tiempo { display: flex; align-items: center; gap: calc(var(--u) * 18); margin-top: calc(var(--u) * 2); }
+.fila-tiempo .transporte { gap: calc(var(--u) * 6); }
+.fila-tiempo .transporte .boton-suelto { height: calc(var(--u) * 38); font-size: calc(var(--u) * var(--l15-5)); }
+.fila-tiempo .transporte .boton-paso { width: calc(var(--u) * 40); min-width: 0; }
+.fila-tiempo .transporte .boton-play { min-width: calc(var(--u) * 104); }
+.fila-tiempo .transporte .carril.ritmo { height: calc(var(--u) * 38); }
+.fila-tiempo .transporte .carril-btn { min-width: calc(var(--u) * 38); font-size: calc(var(--u) * 17); }
+body.modo-subir #mandos .slider-bounds { display: none; }
+
+/* ── Asa del extremo alto de la rampa (el dibujo va en el lienzo; esto es para el teclado) ── */
+.asa-rampa { position: absolute; border-radius: 50%; pointer-events: none; }
+.asa-rampa:focus-visible { outline: 3px solid #ffd84a; outline-offset: 2px; }
+
+/* ── «Ver por qué es α», en la tarjeta de los triángulos ── */
+.boton-porque {
+    position: absolute; height: calc(var(--u) * 38) !important; min-width: 0 !important; padding: 0 calc(var(--u) * 16) !important;
+    font-size: calc(var(--u) * var(--l16)) !important; color: var(--accent) !important; justify-content: center;
+}
+
+/* ── Ampliar la gráfica ── */
+.boton-zoom {
+    position: absolute; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; border-radius: calc(var(--u) * 8); opacity: 0;
+    border: 1.5px solid #6f8aa1; background: #eef5fb; color: #24323f;
+    font: 700 calc(var(--u) * var(--l16)) system-ui, sans-serif; cursor: pointer;
+}
+.boton-zoom:focus-visible { opacity: 1; outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ── Cómo leer: Piensa y comprueba ── */
+.panel-ayuda .piensa h3 { margin: 0 0 6px; font-size: 1rem; }
+.panel-ayuda .piensa details { margin: 6px 0; }
+.panel-ayuda .piensa summary { cursor: pointer; font-weight: 600; }
+.panel-ayuda .piensa p { margin: 6px 0 4px 16px; }
+
+/* ── Sello simulaciencia.es girado en vertical (lo coloca js/escena.js) ── */
+.sc-sello.sc-vertical { transform-origin: 50% 50%; }
+
+body:not(.theme-contrast):not(.theme-marca) #canvas-container { padding: 0; }
+body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-btn { width: 40px; height: 40px; border-width: 1.5px; box-shadow: 0 3px 0 var(--boton-sombra); }
+body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px; right: 0; bottom: auto; }
+
+@media (max-width: 1300px) and (min-width: 761px) {
+    .acciones-sim .boton-accion { min-width: 0; }
+    .superficies .carril-btn { padding: 0 10px 0 8px; }
+}
+
+/* ── Móvil ── */
+@media (max-width: 760px) {
+    .barra-sup { grid-template-columns: 1fr auto; }
+    .barra-sup .modos { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+    .barra-sup .modos .carril-btn { flex: 1; justify-content: center; padding: 0 4px; font-size: .84rem; }
+    .marca-sim h1 { font-size: 1.12rem; }
+    .barra-sup #btn-ayuda, .barra-sup #btn-retos, .barra-sup #btn-enlace { position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+    .solo-movil-b { display: inline-flex !important; }
+    body .barra-sus { flex-wrap: wrap; min-height: 0; gap: 10px 8px; }
+    .barra-sus .barra-sus-label { display: none; }
+    .barra-sus .carril.superficies { flex: 1 1 100%; display: flex; }
+    .barra-sus .superficies .carril-btn { flex: 1; justify-content: center; padding: 0 3px; gap: 4px; font-size: .82rem; }
+    .barra-sus .carril .punto { width: 11px; height: 11px; }
+    body .barra-sus .sus-info { flex: 1 1 100%; margin: 0; font-size: .85rem; }
+    body .barra-sus .sus-info strong { font-size: .9rem; }
+    .acciones-sim { flex: 1 1 100%; gap: 6px; margin: 0; flex-wrap: nowrap; }
+    .acciones-sim .boton-accion { flex: 1; min-width: 0; }
+    .acciones-sim .boton-redondo { min-width: 40px; width: 40px; padding: 0; }
+    #mandos { grid-template-columns: 1fr; gap: calc(var(--u) * 8); }
+    .fila-sw { flex-wrap: wrap; gap: calc(var(--u) * 8) calc(var(--u) * 12); }
+    .fila-sw .ejes-lab { margin-left: 0; }
+    .fila-sw .carril.ejes { flex: 1; }
+    .fila-sw .carril.ejes .carril-btn { flex: 1; justify-content: center; padding: 0 calc(var(--u) * 4); }
+    .mandos-plano .slider-bounds { display: none; }
+    .fila-tiempo .transporte .boton-play { min-width: calc(var(--u) * 40); width: calc(var(--u) * 44); padding: 0; }
+    .fila-tiempo .transporte .boton-play .txt-l { display: none; }
+}
