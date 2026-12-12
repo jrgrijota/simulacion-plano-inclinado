@@ -12,10 +12,10 @@ const S_MIN = MEDIO + 0.012, S_MAX = LARGO - MEDIO - 0.012;   // topes de los do
 const MISTERIOS = [[0.55, 0.45], [0.65, 0.5], [0.5, 0.4], [0.7, 0.55], [0.6, 0.45]];
 const MIST = MISTERIOS[Math.floor(Math.random() * MISTERIOS.length)];
 const SUP = {
-    lisa:     { nom: 'sin rozamiento', ue: 0, ud: 0 },
-    madera:   { nom: 'madera sobre madera', ue: 0.40, ud: 0.30 },
-    goma:     { nom: 'goma sobre madera', ue: 0.80, ud: 0.60 },
-    misterio: { nom: 'superficie misteriosa', ue: MIST[0], ud: MIST[1] },
+    lisa:     { nom: i18n.t("sin rozamiento"), ue: 0, ud: 0 },
+    madera:   { nom: i18n.t("madera sobre madera"), ue: 0.40, ud: 0.30 },
+    goma:     { nom: i18n.t("goma sobre madera"), ue: 0.80, ud: 0.60 },
+    misterio: { nom: i18n.t("superficie misteriosa"), ue: MIST[0], ud: MIST[1] },
 };
 // Fuerzas en reposo para un ángulo (grados), una masa y una superficie
 function fuerzasDe(angD, m, sup) {
