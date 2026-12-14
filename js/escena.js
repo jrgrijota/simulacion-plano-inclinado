@@ -822,8 +822,8 @@ function iniciarPuntero() {
     });
     const fin = () => { if (S.arr) { S.arr = false; S.ang0 = null; actualizarUI(); } arrGraf = false; };
     cc.addEventListener('pointerup', fin); cc.addEventListener('pointercancel', fin);
-    // en la zona de la rampa, el arrastre no desplaza la página en el móvil
-    cc.addEventListener('touchstart', (e) => { const t = e.touches[0], p = puntoLienzo(t); if (p && cercaAsa(p)) e.preventDefault(); }, { passive: false });
+    // en la zona de la rampa y de la gráfica, el arrastre no desplaza la página en el móvil
+    cc.addEventListener('touchstart', (e) => { const t = e.touches[0], p = puntoLienzo(t); if (p && (cercaAsa(p) || enGrafica(p) != null)) e.preventDefault(); }, { passive: false });
 }
 
 function iniciarEventos() {

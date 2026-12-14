@@ -1,6 +1,7 @@
 // Traducciones al gallego (se usan con ?lang=gl). Ver js/i18n.js.
 window.I18N_GL = {
   "Retos": "Retos",
+  "Ocultar": "Ocultar",
   "Pantalla completa": "Pantalla completa",
   "Tema visual": "Tema visual",
   "Oscuro": "Escuro",

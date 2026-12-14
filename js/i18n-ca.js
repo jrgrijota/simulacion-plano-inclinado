@@ -1,6 +1,7 @@
 // Traducciones al catalán (se usan con ?lang=ca). Ver js/i18n.js.
 window.I18N_CA = {
   "Retos": "Reptes",
+  "Ocultar": "Amaga",
   "Pantalla completa": "Pantalla completa",
   "Tema visual": "Tema visual",
   "Oscuro": "Fosc",

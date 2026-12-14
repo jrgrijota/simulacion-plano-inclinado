@@ -1,6 +1,7 @@
 // Traducciones al inglés (se usan con ?lang=en). Ver js/i18n.js.
 window.I18N_EN = {
   "Retos": "Challenges",
+  "Ocultar": "Hide",
   "Pantalla completa": "Full screen",
   "Tema visual": "Visual theme",
   "Oscuro": "Dark",
