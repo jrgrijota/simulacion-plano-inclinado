@@ -220,5 +220,7 @@ window.I18N_CA = {
   "(0 a {t} s)": "(de 0 a {t} s)",
   "(desde {t} s)": "(des de {t} s)",
   "sube": "puja",
-  "baja": "baixa"
+  "baja": "baixa",
+  "suelo": "terra",
+  "rampa": "rampa"
 };

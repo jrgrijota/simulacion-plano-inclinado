@@ -224,5 +224,7 @@ window.I18N_EN = {
   "(0 a {t} s)": "(0 to {t} s)",
   "(desde {t} s)": "(from {t} s)",
   "sube": "up",
-  "baja": "down"
+  "baja": "down",
+  "suelo": "ground",
+  "rampa": "ramp"
 };

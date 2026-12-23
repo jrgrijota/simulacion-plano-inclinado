@@ -218,5 +218,7 @@ window.I18N_GL = {
   "(0 a {t} s)": "(de 0 a {t} s)",
   "(desde {t} s)": "(desde {t} s)",
   "sube": "sobe",
-  "baja": "baixa"
+  "baja": "baixa",
+  "suelo": "chan",
+  "rampa": "rampla"
 };

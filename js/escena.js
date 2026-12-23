@@ -437,8 +437,8 @@ function dibujarGiro(u, ax, ay, a, ox, oy) {
     forma(`M${x + r1[0] * L} ${y + r1[1] * L}L${x} ${y}L${x + r2[0] * L} ${y + r2[1] * L}`, { s: '#fff3b0', sw: 3, lj: 'round', lc: 'round' });
     arcoAng(x, y, 24, rot, a + rot, CO.ANG, 3);
     const rot_ = (t, px, py) => { const xx = Math.min(316, Math.max(14, px)); T(xx, py, t, { fs: 15, w: 700, a: px > 300 ? 'end' : px < 30 ? 'start' : 'middle', c: '#fff3b0', sys: true, borde: INK, bw: 4 }); };
-    rot_('suelo', x + r1[0] * (L + 14), y + r1[1] * (L + 14) + 5);
-    rot_('rampa', x + r2[0] * (L + 14), y + r2[1] * (L + 14) + 5);
+    rot_(i18n.t('suelo'), x + r1[0] * (L + 14), y + r1[1] * (L + 14) + 5);
+    rot_(i18n.t('rampa'), x + r2[0] * (L + 14), y + r2[1] * (L + 14) + 5);
 }
 
 // ═════════ A LO LARGO DE LA RAMPA (columna 2, modo 3) ═════════
@@ -818,7 +818,7 @@ function iniciarPuntero() {
         const p = puntoLienzo(e); if (!p) return;
         if (S.arr) { fijarAngulo(angDe(p), { iman: true }); despertar(); }
         else if (arrGraf) { const g = enGrafica(p); if (g != null) fijarAngulo(g, { iman: true }); }
-        else cc.style.cursor = cercaAsa(p) ? 'grab' : enGrafica(p) != null ? 'col-resize' : 'default';
+        else cc.style.cursor = cercaAsa(p) ? 'pointer' : enGrafica(p) != null ? 'col-resize' : 'default';
     });
     const fin = () => { if (S.arr) { S.arr = false; S.ang0 = null; actualizarUI(); } arrGraf = false; };
     cc.addEventListener('pointerup', fin); cc.addEventListener('pointercancel', fin);
