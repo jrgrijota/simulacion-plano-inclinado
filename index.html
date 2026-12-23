@@ -6,7 +6,12 @@
     <title>Plano inclinado — Simulación interactiva</title>
     <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
     <meta name="description" content="Inclina una rampa de laboratorio arrastrando su extremo y mira cómo se reparte el peso: Px = P · sen α y Py = P · cos α, la normal, el rozamiento, el ángulo límite (tan α = μe) y la subida y bajada de un bloque.">
-    <link rel="canonical" href="https://simulaciencia.es/simulaciones/plano-inclinado/">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/plano-inclinado/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'plano-inclinado/';})();</script>
+    <script src="js/i18n-en.js"></script>
+    <script src="js/i18n-ca.js"></script>
+    <script src="js/i18n-eu.js"></script>
+    <script src="js/i18n-gl.js"></script>
     <script src="https://simulaciencia.es/simulacion-comun/v1/i18n.js"></script>
     <script src="https://simulaciencia.es/simulacion-comun/v1/p5.min.js"></script>
     <link rel="stylesheet" href="css/style.css">
@@ -149,17 +154,17 @@
     <!-- ── CÓMO LEER LA ESCENA (?) ── -->
     <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
         <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
-        <p>Una rampa de laboratorio de <strong>1 m</strong> con un bloque. Arrastra el <strong>extremo alto</strong> (el círculo cian) para inclinarla; se queda pegada a 30°, 45° y 60°, y también puedes escribir el ángulo. El peso no cambia al inclinar: lo que cambia es <strong>cómo se reparte</strong>.</p>
+        <p data-i18n="ayuda-intro">Una rampa de laboratorio de <strong>1 m</strong> con un bloque. Arrastra el <strong>extremo alto</strong> (el círculo cian) para inclinarla; se queda pegada a 30°, 45° y 60°, y también puedes escribir el ángulo. El peso no cambia al inclinar: lo que cambia es <strong>cómo se reparte</strong>.</p>
         <ul class="key-ideas">
-            <li><strong>Las fuerzas</strong>, a escala (la escala está junto al título y no cambia aunque la vista se aleje): peso P (salmón), normal N (lila) y rozamiento Fr (naranja). Las <strong>componentes del peso</strong> van discontinuas: Px = P · sen α, a lo largo de la rampa, y Py = P · cos α, contra la rampa. No son fuerzas nuevas: son el mismo peso partido en dos, así que no se suman a P.</li>
-            <li><strong>Dónde se dibujan:</strong> P, N y las componentes salen del centro del bloque, para que se vea que N y Py son iguales y opuestas; el rozamiento, en la cara de contacto, donde roza. Para el movimiento del bloque (que no gira) da igual dónde se dibujen.</li>
-            <li><strong>Dos triángulos semejantes:</strong> el de la rampa (altura h, base b, largo L) y el del peso (Px, Py, P) tienen los mismos ángulos. Los lados del mismo color se corresponden: h con Px, b con Py y L con P. Por eso sen α = h / L = Px / P. «Ver por qué es α» gira el ángulo de la rampa 90°: el suelo pasa a la dirección de P y la rampa a la de Py.</li>
-            <li><strong>Casos límite</strong> para comprobar si va seno o coseno: a 0°, Px = 0 y N = P; a 90°, Px = P, N = 0 y el bloque cae libre.</li>
-            <li><strong>El rozamiento estático vale lo que haga falta</strong>, hasta un máximo μe · N. Si el bloque está quieto, el panel da el valor real y el máximo entre paréntesis. Al pasar del ángulo límite el bloque tiembla, pero solo baja al pulsar «Soltar el bloque».</li>
-            <li><strong>Ángulo límite:</strong> el bloque arranca justo al pasarlo, cuando m · g · sen α = μe · m · g · cos α, es decir, <strong>tan α = μe</strong>. La masa se va: da igual cuánto pese. Al arrancar, el rozamiento baja a μd · N y el bloque sale «de golpe».</li>
-            <li><strong>Subir y bajar:</strong> el eje x es positivo rampa arriba, y las aceleraciones llevan signo. Al subir, Px y el rozamiento frenan juntos; al bajar, el rozamiento cambia de sentido. Para saber si vuelve, se compara Px con el rozamiento estático máximo. El dinamómetro tira paralelo a la rampa, así que N sigue siendo P · cos α.</li>
-            <li><strong>La normal no es la reacción del peso:</strong> las dos actúan sobre el bloque. La reacción del peso es la fuerza con la que el bloque atrae a la Tierra.</li>
-            <li><strong>Valores orientativos</strong> (dependen del acabado): madera sobre madera, μe = 0,40 y μd = 0,30; goma sobre madera, μe = 0,80 y μd = 0,60. g = 9,8 m/s². La superficie misteriosa cambia cada vez que se abre la página.</li>
+            <li data-i18n="ayuda-1"><strong>Las fuerzas</strong>, a escala (la escala está junto al título y no cambia aunque la vista se aleje): peso P (salmón), normal N (lila) y rozamiento Fr (naranja). Las <strong>componentes del peso</strong> van discontinuas: Px = P · sen α, a lo largo de la rampa, y Py = P · cos α, contra la rampa. No son fuerzas nuevas: son el mismo peso partido en dos, así que no se suman a P.</li>
+            <li data-i18n="ayuda-2"><strong>Dónde se dibujan:</strong> P, N y las componentes salen del centro del bloque, para que se vea que N y Py son iguales y opuestas; el rozamiento, en la cara de contacto, donde roza. Para el movimiento del bloque (que no gira) da igual dónde se dibujen.</li>
+            <li data-i18n="ayuda-3"><strong>Dos triángulos semejantes:</strong> el de la rampa (altura h, base b, largo L) y el del peso (Px, Py, P) tienen los mismos ángulos. Los lados del mismo color se corresponden: h con Px, b con Py y L con P. Por eso sen α = h / L = Px / P. «Ver por qué es α» gira el ángulo de la rampa 90°: el suelo pasa a la dirección de P y la rampa a la de Py.</li>
+            <li data-i18n="ayuda-4"><strong>Casos límite</strong> para comprobar si va seno o coseno: a 0°, Px = 0 y N = P; a 90°, Px = P, N = 0 y el bloque cae libre.</li>
+            <li data-i18n="ayuda-5"><strong>El rozamiento estático vale lo que haga falta</strong>, hasta un máximo μe · N. Si el bloque está quieto, el panel da el valor real y el máximo entre paréntesis. Al pasar del ángulo límite el bloque tiembla, pero solo baja al pulsar «Soltar el bloque».</li>
+            <li data-i18n="ayuda-6"><strong>Ángulo límite:</strong> el bloque arranca justo al pasarlo, cuando m · g · sen α = μe · m · g · cos α, es decir, <strong>tan α = μe</strong>. La masa se va: da igual cuánto pese. Al arrancar, el rozamiento baja a μd · N y el bloque sale «de golpe».</li>
+            <li data-i18n="ayuda-7"><strong>Subir y bajar:</strong> el eje x es positivo rampa arriba, y las aceleraciones llevan signo. Al subir, Px y el rozamiento frenan juntos; al bajar, el rozamiento cambia de sentido. Para saber si vuelve, se compara Px con el rozamiento estático máximo. El dinamómetro tira paralelo a la rampa, así que N sigue siendo P · cos α.</li>
+            <li data-i18n="ayuda-8"><strong>La normal no es la reacción del peso:</strong> las dos actúan sobre el bloque. La reacción del peso es la fuerza con la que el bloque atrae a la Tierra.</li>
+            <li data-i18n="ayuda-9"><strong>Valores orientativos</strong> (dependen del acabado): madera sobre madera, μe = 0,40 y μd = 0,30; goma sobre madera, μe = 0,80 y μd = 0,60. g = 9,8 m/s². La superficie misteriosa cambia cada vez que se abre la página.</li>
         </ul>
         <div class="card piensa">
             <h3>Piensa y comprueba</h3>

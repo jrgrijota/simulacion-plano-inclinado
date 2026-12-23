@@ -56,7 +56,7 @@ function radial(cx, cy, r, paradas) {
 }
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
 // Números: coma decimal y signo menos tipográfico
-const nf = (v, d = 1) => { const r = Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(d).replace('.', ','); };
+const nf = (v, d = 1) => { const r = Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(d).replace('.', i18n.lang === 'en' ? '.' : ','); };
 // Letra de las tarjetas que se encogen en el móvil (la rampa): KT la compensa
 let KT = 1;
 const fz = (fs) => fs * KT;

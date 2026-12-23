@@ -97,7 +97,7 @@ function setup() {
     const cv = createCanvas(CV_W, CV_H);
     cv.parent('canvas-container');
     cv.elt.setAttribute('role', 'img');
-    cv.elt.setAttribute('aria-label', 'Escena: a la izquierda, una rampa de laboratorio con un bloque y sus fuerzas a escala (peso, normal, rozamiento y las dos componentes del peso); se inclina arrastrando su extremo alto. En el centro, dos triángulos semejantes: el de la rampa y el del peso. A la derecha, el panel con las cuentas. Abajo, los mandos y una gráfica en papel.');
+    cv.elt.setAttribute('aria-label', i18n.t("Escena: a la izquierda, una rampa de laboratorio con un bloque y sus fuerzas a escala (peso, normal, rozamiento y las dos componentes del peso); se inclina arrastrando su extremo alto. En el centro, dos triángulos semejantes: el de la rampa y el del peso. A la derecha, el panel con las cuentas. Abajo, los mandos y una gráfica en papel."));
     frameRate(60);
     iniciarSelectorTema();
     iniciarEventos();
@@ -149,7 +149,7 @@ function avanzar(dtReal) {
         if (S.ang > lim) {               // arranca justo al pasar el ángulo límite
             S.ang = lim + 0.001; S.inclinando = false;
             const tanTxt = nf(Math.tan(S.ang * DEG), 2);
-            S.sello = { t: '¡DESLIZA!', sub: `tan α = ${tanTxt} = μe`, t0: millis() };
+            S.sello = { t: i18n.t("¡DESLIZA!"), sub: `tan α = ${tanTxt} = μe`, t0: millis() };
             S.medido[S.sup] = true;
             if (S.sup === 'madera') RETOS_ESCENA.hecho('limite');
             if (S.sup === 'misterio') RETOS_ESCENA.hecho('misterio');
@@ -186,7 +186,7 @@ function accion() {
     if (S.modo === 'descomponer') {
         if (S.mov) { reiniciar(); }
         else if (desliza(f)) empezarMovimiento();
-        else { S.quietoT0 = millis(); anunciar({ tag: 'quieto' + Date.now(), txt: 'No desliza: el rozamiento puede con Px.' }); }
+        else { S.quietoT0 = millis(); anunciar({ tag: 'quieto' + Date.now(), txt: i18n.t("No desliza: el rozamiento puede con Px.") }); }
     } else if (S.modo === 'desliza') {
         if (S.mov || S.inclinando) { const era = !!S.mov; reiniciar(); if (era) S.ang = 10; }
         else if (tiembla()) empezarMovimiento();
@@ -212,16 +212,16 @@ function dibujarRampa(q) {
         ventana(8, 42 * (m ? 1.25 : 1), AW - 16, AH - 50 - 42 * (m ? 0.25 : 0));
         const k = K(), a = S.ang * DEG, LPX = lpxDe(a), f = q.f, kF = escalaF();
         // título, subtítulo y escala de las fuerzas
-        T(20, 32 * (m ? 1.1 : 1), 'La rampa', { fs: fz(18), w: 700, c: k.txt });
+        T(20, 32 * (m ? 1.1 : 1), i18n.t("La rampa"), { fs: fz(18), w: 700, c: k.txt });
         let sub = '';
-        if (S.modo === 'subir') sub = (S.Fd > 0 ? `dinamómetro ${nf(S.Fd)} N` : `lanzado a ${nf(S.v0)} m/s`) + (m ? '' : ' · ' + nf(S.m) + ' kg');
-        else sub = `L = 1,00 m · ${nf(S.m)} kg`;
-        const xs = 20 + anchoT('La rampa', { fs: fz(18), w: 700 }) + 14;
+        if (S.modo === 'subir') sub = (S.Fd > 0 ? i18n.t("dinamómetro {0} N", { 0: nf(S.Fd) }) : i18n.t('lanzado a {0} m/s', { 0: nf(S.v0) })) + (m ? '' : ' · ' + nf(S.m) + ' kg');
+        else sub = i18n.t("L = 1,00 m · {0} kg", { 0: nf(S.m) });
+        const xs = 20 + anchoT(i18n.t("La rampa"), { fs: fz(18), w: 700 }) + 14;
         T(xs, 32 * (m ? 1.1 : 1), sub, { fs: fz(15), c: k.mut, sys: true });
         if (!m) {
             const xe = xs + anchoT(sub, { fs: 15, sys: true }) + 16, lb = 10 * kF;
-            T(xe, 32, 'escala', { fs: 15, c: k.mut, sys: true });
-            const xb = xe + anchoT('escala', { fs: 15, sys: true }) + 8;
+            T(xe, 32, i18n.t('escala'), { fs: 15, c: k.mut, sys: true });
+            const xb = xe + anchoT(i18n.t('escala'), { fs: 15, sys: true }) + 8;
             forma(`M${xb} 27H${xb + lb}M${xb} 22V32M${xb + lb} 22V32`, { s: k.txt, sw: 2 });
             T(xb + lb + 6, 32, '10 N', { fs: 15, w: 600, c: k.txt, sys: true });
         }
@@ -229,10 +229,10 @@ function dibujarRampa(q) {
         const yL = m ? 76 : 62;
         if (S.modo === 'subir') {
             const it = [[CO.P, 'P'], [CO.N, 'N'], [CO.FR, 'Fr'], [CO.V, 'v']];
-            if (S.Fd > 0) it.push([CO.F, 'F (dinamómetro)']);
+            if (S.Fd > 0) it.push([CO.F, i18n.t("F (dinamómetro)")]);
             leyenda(20, yL, it);
-        } else if (S.desc && !(S.ejes === 'hor' && S.modo === 'descomponer')) { leyenda(20, yL, [[CO.PX, 'Px (a lo largo de la rampa)', 1]]); leyenda(20, yL + 24 * KT, [[CO.PY, 'Py (contra la rampa)', 1]]); }
-        else if (S.ejes === 'hor' && S.modo === 'descomponer') { leyenda(20, yL, [[CO.N, 'componentes de N', 1]]); leyenda(20, yL + 24 * KT, [[CO.FR, 'componentes de Fr', 1]]); }
+        } else if (S.desc && !(S.ejes === 'hor' && S.modo === 'descomponer')) { leyenda(20, yL, [[CO.PX, i18n.t("Px (a lo largo de la rampa)"), 1]]); leyenda(20, yL + 24 * KT, [[CO.PY, i18n.t("Py (contra la rampa)"), 1]]); }
+        else if (S.ejes === 'hor' && S.modo === 'descomponer') { leyenda(20, yL, [[CO.N, i18n.t("componentes de N"), 1]]); leyenda(20, yL + 24 * KT, [[CO.FR, i18n.t("componentes de Fr"), 1]]); }
 
         recortar(R(2, 2, AW - 4, AH - 4, 22), () => {
             const rp = rampa(a, LPX);
@@ -254,7 +254,7 @@ function dibujarRampa(q) {
                 }
                 // dónde se paró
                 const sim = S.mov && S.mov.sim;
-                if (sim && sim.tParada != null && S.mov.t >= sim.tParada) fantasmaBloque(a, sim.sParada, LPX, 'se paró aquí · ' + nf(sim.tParada, 2) + ' s');
+                if (sim && sim.tParada != null && S.mov.t >= sim.tParada) fantasmaBloque(a, sim.sParada, LPX, i18n.t("se paró aquí · {0} s", { 0: nf(sim.tParada, 2) }));
             }
             asa(rp, a);
         });
@@ -356,7 +356,7 @@ function asa(rp, a) {
         const punta = (t, s) => { const px = HX + R1 * Math.cos(t), py = HY - R1 * Math.sin(t); const tx = -Math.sin(t) * s, ty = -Math.cos(t) * s; flecha(px - tx * 10, py - ty * 10, px, py, c, 2.4, 9); };
         if (a1 > 0) punta(Math.max(0, a1), -1);
         if (a2 < Math.PI / 2) punta(Math.min(Math.PI / 2, a2), 1);
-        etiqueta(x + 16, y < 200 ? y + 42 : y - 40, 'arrastra', c, 'start', fz(15));
+        etiqueta(x + 16, y < 200 ? y + 42 : y - 40, i18n.t('arrastra'), c, 'start', fz(15));
     }
 }
 
@@ -366,8 +366,8 @@ function dibujarTriangulos(q) {
     tarjetaE(r.x, r.y, r.w, r.h);
     grupo({ x: r.x + r.dx, y: r.y }, () => {
         const LW = 330;
-        T(18, 32, 'Dos triángulos semejantes', { fs: 18, w: 700, c: k.txt });
-        T(18, 54, S.modo === 'desliza' ? 'la tangente sale de los dos' : 'la rampa y el peso: mismos ángulos', { fs: 15, c: k.mut, sys: true });
+        T(18, 32, i18n.t("Dos triángulos semejantes"), { fs: 18, w: 700, c: k.txt });
+        T(18, 54, S.modo === 'desliza' ? i18n.t("la tangente sale de los dos") : i18n.t("la rampa y el peso: mismos ángulos"), { fs: 15, c: k.mut, sys: true });
         if (!OSC()) grupo({ x: -r.dx }, () => ventana(8, 64, r.w - 16, 214));
         // triángulo de la rampa (L = 150)
         const Lr = 150, ax = 26, ay = 210, bx = ax + Lr * ca, hy = ay - Lr * sa;
@@ -382,7 +382,7 @@ function dibujarTriangulos(q) {
         T((ax + bx) / 2, ay + 22, 'b', { fs: 17, w: 700, a: 'middle', c: CO.PY });
         if (S.ang > 8) T(bx + 10, (ay + hy) / 2 + 6, 'h', { fs: 17, w: 700, c: CO.PX });
         T((ax + bx) / 2 - 12, (ay + hy) / 2 - 8, 'L', { fs: 17, w: 700, a: 'end', c: '#eef7ff' });
-        T(ax, ay + 42, 'la rampa', { fs: 15, c: '#b5d3ec', sys: true });
+        T(ax, ay + 42, i18n.t("la rampa"), { fs: 15, c: '#b5d3ec', sys: true });
         // triángulo del peso (P = 140), con el mismo α
         const Pp = 140, ox = LW - 104, oy = 90, mx = ox + sa * ca * Pp, my = oy + ca * ca * Pp, ex = ox, ey = oy + Pp;
         forma(`M${ox} ${oy}L${mx} ${my}L${ex} ${ey}Z`, { f: 'rgba(255,143,127,.10)' });
@@ -393,27 +393,27 @@ function dibujarTriangulos(q) {
         const ctx = cx2(); ctx.save(); ctx.beginPath(); ctx.arc(ox, oy + Pp / 2, Pp / 2, -Math.PI / 2, Math.PI / 2);
         ctx.strokeStyle = 'rgba(220,235,246,.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.restore();
         circ_(mx, my, 4, { f: '#dcebf6', s: INK, sw: 1.5 });
-        T(ox - 4, 80, 'Px² + Py² = P²', { fs: 15, w: 600, a: 'middle', c: '#dcebf6', sys: true });
+        T(ox - 4, 80, i18n.t("Px² + Py² = P²"), { fs: 15, w: 600, a: 'middle', c: '#dcebf6', sys: true });
         if (S.ang > 4 && S.ang < 86) anguloRecto(mx, my, Math.atan2(-(oy - my), ox - mx), 11);
         if (S.ang > 3) arcoAng(ox, oy, 30, -Math.PI / 2, -Math.PI / 2 + a, CO.ANG, 3);
         T(ox + 12, oy + 48, 'α', { fs: 17, w: 700, c: CO.ANG });
         T(ox - 8, (oy + ey) / 2 + 6, 'P', { fs: 17, w: 700, a: 'end', c: CO.P });
         if (S.ang < 84) T((ox + mx) / 2 + 10, (oy + my) / 2, 'Py', { fs: 17, w: 700, c: CO.PY });
         if (S.ang > 6) T((mx + ex) / 2 + 10, (my + ey) / 2 + 14, 'Px', { fs: 17, w: 700, c: CO.PX });
-        T(ox - 30, ey + 22, 'el peso', { fs: 15, c: '#b5d3ec', sys: true });
+        T(ox - 30, ey + 22, i18n.t("el peso"), { fs: 15, c: '#b5d3ec', sys: true });
         if (giro !== null) dibujarGiro(giro, ax, ay, a, ox, oy);
-        T(LW / 2, 270, 'P ⊥ suelo y Py ⊥ rampa: mismo α', { fs: 15, w: giro !== null && giro > 0.98 ? 700 : 400, a: 'middle', c: giro !== null && giro > 0.98 ? (OSC() ? CO.ANG : '#fff3b0') : (OSC() ? k.mut : '#dcebf6'), sys: true });
+        T(LW / 2, 270, i18n.t("P ⊥ suelo y Py ⊥ rampa: mismo α"), { fs: 15, w: giro !== null && giro > 0.98 ? 700 : 400, a: 'middle', c: giro !== null && giro > 0.98 ? (OSC() ? CO.ANG : '#fff3b0') : (OSC() ? k.mut : '#dcebf6'), sys: true });
         forma(`M18 282H${LW - 18}`, { s: k.sep, sw: 1.4 });
         // igualdades con números
         const PN = nf(f.P) + ' N', y0 = 305, dy = 23;
         const fila = (y, trozos) => { let x = 20; trozos.forEach(([t, c, w]) => { T(x, y, t, { fs: 17, w: w || 500, c: c || k.txt }); x += anchoT(t, { fs: 17, w: w || 500 }); }); };
         if (S.modo === 'desliza') {
             fila(y0, [['tan α = ', k.txt], ['h', k.PX, 700], [' / ', k.txt], ['b', k.PY, 700], [' = ', k.txt], ['Px', k.PX, 700], [' / ', k.txt], ['Py', k.PY, 700]]);
-            fila(y0 + dy, [['al arrancar: ', k.txt], ['Px', k.PX, 700], [' = μe · ', k.txt], ['N', k.N, 700]]);
-            fila(y0 + 2 * dy, [['m · g · sen α = μe · m · g · cos α', k.txt]]);
-            fila(y0 + 3 * dy, [['tan α = μe', k.ANG, 700], ['   (la masa se va)', k.mut]]);
+            fila(y0 + dy, [[i18n.t("al arrancar: "), k.txt], ['Px', k.PX, 700], [' = μe · ', k.txt], ['N', k.N, 700]]);
+            fila(y0 + 2 * dy, [[i18n.t("m · g · sen α = μe · m · g · cos α"), k.txt]]);
+            fila(y0 + 3 * dy, [['tan α = μe', k.ANG, 700], [i18n.t("   (la masa se va)"), k.mut]]);
         } else {
-            fila(y0, [['sen α = ', k.txt], ['h', k.PX, 700], [' / L = ', k.txt], ['Px', k.PX, 700], [' / ', k.txt], ['P', k.P, 700]]);
+            fila(y0, [[i18n.t('sen α = '), k.txt], ['h', k.PX, 700], [' / L = ', k.txt], ['Px', k.PX, 700], [' / ', k.txt], ['P', k.P, 700]]);
             fila(y0 + dy, [['Px', k.PX, 700], [` = ${PN} · ${nf(sa, 2)} = `, k.txt], [nf(f.Px) + ' N', k.PX, 700]]);
             fila(y0 + 2 * dy, [['cos α = ', k.txt], ['b', k.PY, 700], [' / L = ', k.txt], ['Py', k.PY, 700], [' / ', k.txt], ['P', k.P, 700]]);
             fila(y0 + 3 * dy, [['Py', k.PY, 700], [` = ${PN} · ${nf(ca, 2)} = `, k.txt], [nf(f.Py) + ' N', k.PY, 700]]);
@@ -437,8 +437,8 @@ function dibujarGiro(u, ax, ay, a, ox, oy) {
     forma(`M${x + r1[0] * L} ${y + r1[1] * L}L${x} ${y}L${x + r2[0] * L} ${y + r2[1] * L}`, { s: '#fff3b0', sw: 3, lj: 'round', lc: 'round' });
     arcoAng(x, y, 24, rot, a + rot, CO.ANG, 3);
     const rot_ = (t, px, py) => { const xx = Math.min(316, Math.max(14, px)); T(xx, py, t, { fs: 15, w: 700, a: px > 300 ? 'end' : px < 30 ? 'start' : 'middle', c: '#fff3b0', sys: true, borde: INK, bw: 4 }); };
-    rot_('suelo', x + r1[0] * (L + 14), y + r1[1] * (L + 14) + 5);
-    rot_('rampa', x + r2[0] * (L + 14), y + r2[1] * (L + 14) + 5);
+    rot_(i18n.t('suelo'), x + r1[0] * (L + 14), y + r1[1] * (L + 14) + 5);
+    rot_(i18n.t('rampa'), x + r2[0] * (L + 14), y + r2[1] * (L + 14) + 5);
 }
 
 // ═════════ A LO LARGO DE LA RAMPA (columna 2, modo 3) ═════════
@@ -452,8 +452,8 @@ function dibujarALoLargo(q) {
     const vuelve = Math.abs(Fd - f.Px) > f.frMax && Fd - f.Px < 0;
     grupo({ x: r.x + r.dx, y: r.y }, () => {
         const LW = 330;
-        T(18, 32, 'A lo largo de la rampa', { fs: 18, w: 700, c: k.txt });
-        T(18, 54, 'eje x, positivo rampa arriba', { fs: 15, c: k.mut, sys: true });
+        T(18, 32, i18n.t("A lo largo de la rampa"), { fs: 18, w: 700, c: k.txt });
+        T(18, 54, i18n.t("eje x, positivo rampa arriba"), { fs: 15, c: k.mut, sys: true });
         const kk = Math.min(7.2, 110 / Math.max(1, f.Px, fd, Fd));
         const filaF = (y, tit, frDir, res, aTxt, act, apag) => {
             grupo({ op: apag ? 0.5 : 1 }, () => {
@@ -476,10 +476,10 @@ function dibujarALoLargo(q) {
         const sumaSube = (Fd > 0 ? nf(Fd) + ' − ' : '−') + nf(f.Px) + (fd > 0.05 ? ' − ' + nf(fd) : '');
         const sumaBaja = (Fd > 0 ? nf(Fd) + ' − ' : '−') + nf(f.Px) + (fd > 0.05 ? ' + ' + nf(fd) : '');
         const tP = sim && sim.tParada != null ? nf(sim.tParada, 2) : null;
-        filaF(86, 'Subiendo' + (tP && sim.v0 > 0 ? ` (0 a ${tP} s)` : ''), -1, `ΣF = ${sumaSube} = ${nf(aSube * m)} N`, `a = ${nf(aSube, 2)} m/s²`, fase === 'sube', fase === 'baja');
+        filaF(86, i18n.t("Subiendo{0}", { 0: (tP && sim.v0 > 0 ? ' ' + i18n.t('(0 a {t} s)', { t: tP }) : '') }), -1, `ΣF = ${sumaSube} = ${nf(aSube * m)} N`, `a = ${nf(aSube, 2)} m/s²`, fase === 'sube', fase === 'baja');
         const bajaPosible = vuelve || (S.mov && sim && sim.out.some(o => o.v < -1e-3));
-        filaF(240, 'Bajando' + (tP && bajaPosible ? ` (desde ${tP} s)` : ''), 1, bajaPosible ? `ΣF = ${sumaBaja} = ${nf(aBaja * m)} N` : (Fd > 0 ? 'no vuelve: F y el rozamiento' : 'no vuelve: lo sujeta el rozamiento'), bajaPosible ? `a = ${nf(aBaja, 2)} m/s²` : (Fd > 0 ? `Px ${nf(f.Px)} ≤ F + Fr máx ${nf(Fd + f.frMax)} N` : `Px ${nf(f.Px)} N ≤ Fr máx ${nf(f.frMax)} N`), fase === 'baja', fase === 'sube' || !bajaPosible);
-        T(18, 418, S.sup === 'lisa' ? 'sin rozamiento: Fr = 0' : `Fr = μd · P · cos α = ${nf(f.ud, 2)} · ${nf(f.Py)} N`, { fs: 15, c: k.mut, sys: true });
+        filaF(240, i18n.t("Bajando{0}", { 0: (tP && bajaPosible ? ' ' + i18n.t('(desde {t} s)', { t: tP }) : '') }), 1, bajaPosible ? `ΣF = ${sumaBaja} = ${nf(aBaja * m)} N` : (Fd > 0 ? i18n.t("no vuelve: F y el rozamiento") : i18n.t("no vuelve: lo sujeta el rozamiento")), bajaPosible ? `a = ${nf(aBaja, 2)} m/s²` : (Fd > 0 ? i18n.t("Px {0} ≤ F + Fr máx {1} N", { 0: nf(f.Px), 1: nf(Fd + f.frMax) }) : i18n.t("Px {0} N ≤ Fr máx {1} N", { 0: nf(f.Px), 1: nf(f.frMax) })), fase === 'baja', fase === 'sube' || !bajaPosible);
+        T(18, 418, S.sup === 'lisa' ? i18n.t("sin rozamiento: Fr = 0") : i18n.t("Fr = μd · P · cos α = {0} · {1} N", { 0: nf(f.ud, 2), 1: nf(f.Py) }), { fs: 15, c: k.mut, sys: true });
     });
 }
 
@@ -489,61 +489,61 @@ function estado(q) {
     const f = q.f, k = K(), pct = (v) => Math.round(v * 100) + ' %', sup = S.sup, lisa = sup === 'lisa';
     const est = (tag, col, msg, filas, pie) => ({ tag, col, msg, filas, pie });
     const muE = sup === 'misterio' && !S.medido.misterio ? '?' : nf(f.ue, 2);
-    const pieSup = lisa ? 'sin rozamiento: Fr = 0' : sup === 'misterio' ? (S.medido.misterio ? `misteriosa: μe = ${nf(f.ue, 2)} · μd = ${nf(f.ud, 2)}` : 'misteriosa: μe por medir') : `${sup}: μe = ${nf(f.ue, 2)} · μd = ${nf(f.ud, 2)} (orientativos)`;
+    const pieSup = lisa ? i18n.t("sin rozamiento: Fr = 0") : sup === 'misterio' ? (S.medido.misterio ? i18n.t('misteriosa: μe = {0} · μd = {1}', { 0: nf(f.ue, 2), 1: nf(f.ud, 2) }) : i18n.t("misteriosa: μe por medir")) : i18n.t('{0}: μe = {1} · μd = {2} (orientativos)', { 0: i18n.t(sup), 1: nf(f.ue, 2), 2: nf(f.ud, 2) });
     if (S.modo === 'descomponer') {
         const filaFr = () => {
-            if (lisa) return ['Fr', 'sin rozamiento', '0 N', k.FR];
+            if (lisa) return ['Fr', i18n.t("sin rozamiento"), '0 N', k.FR];
             if (S.mov) return ['Fr', 'μd · N', nf(f.frDin) + ' N', k.FR];
-            if (tiembla()) return ['Fr', `máx. μe · N`, nf(f.frMax) + ' N', k.FR];
-            return ['Fr', `= Px (máx. ${nf(f.frMax)})`, nf(Math.min(f.Px, f.frMax)) + ' N', k.FR];
+            if (tiembla()) return ['Fr', i18n.t("máx. μe · N"), nf(f.frMax) + ' N', k.FR];
+            return ['Fr', i18n.t("= Px (máx. {0})", { 0: nf(f.frMax) }), nf(Math.min(f.Px, f.frMax)) + ' N', k.FR];
         };
         if (S.ejes === 'hor') {
             const fr = Math.abs(q.fr);
-            return est('EJES HORIZONTALES · MÁS TRABAJO', AZUL,
-                'Con ejes horizontales, P ya está en el eje y, pero hay que partir en dos la normal y el rozamiento: dos fuerzas en lugar de una. Por eso se giran los ejes con la rampa.',
-                [['P', 'm · g (ya en y)', nf(f.P) + ' N', k.P], ['Nx', '← N · sen α', nf(f.N * f.sa) + ' N', k.N], ['Ny', '↑ N · cos α', nf(f.N * f.ca) + ' N', k.N], ['Frx', '→ Fr · cos α', nf(fr * f.ca) + ' N', k.FR], ['Fry', '↑ Fr · sen α', nf(fr * f.sa) + ' N', k.FR]], pieSup);
+            return est(i18n.t("EJES HORIZONTALES · MÁS TRABAJO"), AZUL,
+                i18n.t("Con ejes horizontales, P ya está en el eje y, pero hay que partir en dos la normal y el rozamiento: dos fuerzas en lugar de una. Por eso se giran los ejes con la rampa."),
+                [['P', i18n.t("m · g (ya en y)"), nf(f.P) + ' N', k.P], ['Nx', i18n.t('← N · sen α'), nf(f.N * f.sa) + ' N', k.N], ['Ny', '↑ N · cos α', nf(f.N * f.ca) + ' N', k.N], ['Frx', i18n.t("→ Fr · cos α"), nf(fr * f.ca) + ' N', k.FR], ['Fry', i18n.t("↑ Fr · sen α"), nf(fr * f.sa) + ' N', k.FR]], pieSup);
         }
-        const filas = [['P', 'm · g', nf(f.P) + ' N', k.P], ['Px', 'P · sen α', nf(f.Px) + ' N', k.PX], ['Py', 'P · cos α', nf(f.Py) + ' N', k.PY], ['N', '= Py', nf(f.N) + ' N', k.N], filaFr()];
-        if (S.mov && !S.mov.hecho) return est('BAJA DESLIZANDO', NARANJA, lisa ? `Sin rozamiento, nada frena a Px: a = g · sen α = ${nf(G * f.sa, 2)} m/s² rampa abajo.` : `Px (${nf(f.Px)} N) puede con el rozamiento dinámico (${nf(f.frDin)} N). Baja con a = g · (sen α − μd · cos α) = ${nf(Math.abs(q.a), 2)} m/s².`, filas, pieSup);
-        if (S.mov) return est('ABAJO, CONTRA EL TOPE', AZUL, `Ha bajado ${nf(S_REPOSO.descomponer - S_MIN, 2)} m en ${nf(S.mov.sim.T, 2)} s. Pulsa «Volver a ponerlo» para subirlo otra vez.`, filas, pieSup);
-        if (S.ang < 0.25) return est('RAMPA HORIZONTAL · N = P', VERDE, 'Caso límite: a 0°, sen α = 0 y cos α = 1. Px = 0, nada tira rampa abajo, y la normal iguala a todo el peso.', filas, pieSup);
-        if (S.ang > 89.75) return est('RAMPA VERTICAL · N = 0', NARANJA, 'Caso límite: a 90°, sen α = 1 y cos α = 0. Px = P y N = 0: sin normal no hay rozamiento, y al soltarlo cae libre.', filas, pieSup);
-        if (lisa) return est('SIN ROZAMIENTO · NO SE SOSTIENE', NARANJA, `Nada equilibra a Px (${pct(f.sa)} de P): en cuanto lo sueltes, bajará. N = Py, el ${pct(f.ca)} de P.`, filas, pieSup);
-        if (tiembla()) return est('PASA DEL ÁNGULO LÍMITE', NARANJA, `Px (${nf(f.Px)} N) ya supera al rozamiento máximo, μe · N = ${nf(f.frMax)} N. El bloque tiembla: pulsa «Soltar el bloque».`, filas, pieSup);
+        const filas = [['P', 'm · g', nf(f.P) + ' N', k.P], ['Px', i18n.t('P · sen α'), nf(f.Px) + ' N', k.PX], ['Py', 'P · cos α', nf(f.Py) + ' N', k.PY], ['N', '= Py', nf(f.N) + ' N', k.N], filaFr()];
+        if (S.mov && !S.mov.hecho) return est(i18n.t("BAJA DESLIZANDO"), NARANJA, lisa ? i18n.t("Sin rozamiento, nada frena a Px: a = g · sen α = {0} m/s² rampa abajo.", { 0: nf(G * f.sa, 2) }) : i18n.t("Px ({0} N) puede con el rozamiento dinámico ({1} N). Baja con a = g · (sen α − μd · cos α) = {2} m/s².", { 0: nf(f.Px), 1: nf(f.frDin), 2: nf(Math.abs(q.a), 2) }), filas, pieSup);
+        if (S.mov) return est(i18n.t("ABAJO, CONTRA EL TOPE"), AZUL, i18n.t("Ha bajado {0} m en {1} s. Pulsa «Volver a ponerlo» para subirlo otra vez.", { 0: nf(S_REPOSO.descomponer - S_MIN, 2), 1: nf(S.mov.sim.T, 2) }), filas, pieSup);
+        if (S.ang < 0.25) return est(i18n.t("RAMPA HORIZONTAL · N = P"), VERDE, i18n.t("Caso límite: a 0°, sen α = 0 y cos α = 1. Px = 0, nada tira rampa abajo, y la normal iguala a todo el peso."), filas, pieSup);
+        if (S.ang > 89.75) return est(i18n.t("RAMPA VERTICAL · N = 0"), NARANJA, i18n.t("Caso límite: a 90°, sen α = 1 y cos α = 0. Px = P y N = 0: sin normal no hay rozamiento, y al soltarlo cae libre."), filas, pieSup);
+        if (lisa) return est(i18n.t("SIN ROZAMIENTO · NO SE SOSTIENE"), NARANJA, i18n.t("Nada equilibra a Px ({0} de P): en cuanto lo sueltes, bajará. N = Py, el {1} de P.", { 0: pct(f.sa), 1: pct(f.ca) }), filas, pieSup);
+        if (tiembla()) return est(i18n.t("PASA DEL ÁNGULO LÍMITE"), NARANJA, i18n.t("Px ({0} N) ya supera al rozamiento máximo, μe · N = {1} N. El bloque tiembla: pulsa «Soltar el bloque».", { 0: nf(f.Px), 1: nf(f.frMax) }), filas, pieSup);
         const quieto = millis() - S.quietoT0 < 4000 && S.quietoT0 > 0;
-        return est(quieto ? 'SOLTADO · NO SE MUEVE' : `EN REPOSO · ${sup === 'goma' ? 'LA GOMA' : 'EL ROZAMIENTO'} LO SUJETA`, VERDE,
-            `${quieto ? 'Al soltarlo no se mueve: ' : 'El peso no cambia al inclinar, cambia cómo se reparte. '}Px es el ${pct(f.sa)} de P y tira rampa abajo; Py es el ${pct(f.ca)} y aprieta. N = Py; el rozamiento iguala a Px.`, filas, pieSup);
+        return est(quieto ? i18n.t("SOLTADO · NO SE MUEVE") : i18n.t("EN REPOSO · {0} LO SUJETA", { 0: sup === 'goma' ? i18n.t("LA GOMA") : i18n.t("EL ROZAMIENTO") }), VERDE,
+            i18n.t("{0}Px es el {1} de P y tira rampa abajo; Py es el {2} y aprieta. N = Py; el rozamiento iguala a Px.", { 0: quieto ? i18n.t("Al soltarlo no se mueve: ") : i18n.t("El peso no cambia al inclinar, cambia cómo se reparte. "), 1: pct(f.sa), 2: pct(f.ca) }), filas, pieSup);
     }
     if (S.modo === 'desliza') {
         const lim = anguloLimite(sup);
         const limTxt = sup === 'misterio' && !S.medido.misterio ? '?' : nf(lim) + '°';
         const frAct = S.mov ? f.frDin : tiembla() ? f.frMax : Math.min(f.Px, f.frMax);
-        const filas = [['Px', 'P · sen α', nf(f.Px) + ' N', k.PX], ['Fr', S.mov ? 'μd · P · cos α' : `máx. ${sup === 'misterio' && !S.medido.misterio ? '?' : nf(f.frMax)}`, nf(frAct) + ' N', k.FR], ['tan α', 'h / b', S.ang >= 89.95 ? '∞' : nf(f.sa / f.ca, 2), k.ANG], ['μe', nomSup(), muE, null]];
-        if (lisa) return est('SIN ROZAMIENTO · ÁNGULO LÍMITE 0°', NARANJA, 'Sin rozamiento, cualquier inclinación lo hace deslizar: nada equilibra a Px. Elige madera, goma o la superficie misteriosa.', filas, pieSup);
-        if (S.mov && !S.mov.hecho) return est(`ÁNGULO LÍMITE · ${nf(S.ang)}°`, AMARILLO, `Al pasar de ${nf(S.ang)}°, Px supera a μe · N y el bloque arranca. Como m · g · sen α = μe · m · g · cos α, tan α = μe: la masa se va de la cuenta.`, filas, pieSup);
-        if (S.mov) return est(`ÁNGULO LÍMITE · ${nf(S.ang)}°`, AMARILLO, `Medido: tan ${nf(S.ang)}° = ${nf(Math.tan(S.ang * DEG), 2)} = μe. Con una regla también sale: μe = h / b. Pulsa «Otra vez» para repetirlo con otra masa.`, filas, pieSup);
-        if (S.inclinando) return est('INCLINANDO DESPACIO', AZUL, 'La rampa sube 2° por segundo. El rozamiento estático crece igual que Px para sujetar el bloque, hasta llegar a su máximo.', filas, pieSup);
-        if (tiembla()) return est('PASA DEL ÁNGULO LÍMITE', NARANJA, `Px (${nf(f.Px)} N) ya supera al rozamiento máximo (${nf(f.frMax)} N). El bloque tiembla: suéltalo, o mide el ángulo exacto con «Inclinar despacio».`, filas, pieSup);
-        return est('EN REPOSO · Fr = Px', VERDE, `Mientras esté quieto, el rozamiento vale lo mismo que Px (${nf(f.Px)} N), no su máximo. ¿A qué ángulo empezará a deslizar? Ángulo límite: ${limTxt}.`, filas, pieSup);
+        const filas = [['Px', i18n.t('P · sen α'), nf(f.Px) + ' N', k.PX], ['Fr', S.mov ? 'μd · P · cos α' : i18n.t("máx. {0}", { 0: sup === 'misterio' && !S.medido.misterio ? '?' : nf(f.frMax) }), nf(frAct) + ' N', k.FR], ['tan α', 'h / b', S.ang >= 89.95 ? '∞' : nf(f.sa / f.ca, 2), k.ANG], ['μe', nomSup(), muE, null]];
+        if (lisa) return est(i18n.t("SIN ROZAMIENTO · ÁNGULO LÍMITE 0°"), NARANJA, i18n.t("Sin rozamiento, cualquier inclinación lo hace deslizar: nada equilibra a Px. Elige madera, goma o la superficie misteriosa."), filas, pieSup);
+        if (S.mov && !S.mov.hecho) return est(i18n.t("ÁNGULO LÍMITE · {0}°", { 0: nf(S.ang) }), AMARILLO, i18n.t("Al pasar de {0}°, Px supera a μe · N y el bloque arranca. Como m · g · sen α = μe · m · g · cos α, tan α = μe: la masa se va de la cuenta.", { 0: nf(S.ang) }), filas, pieSup);
+        if (S.mov) return est(i18n.t("ÁNGULO LÍMITE · {0}°", { 0: nf(S.ang) }), AMARILLO, i18n.t("Medido: tan {0}° = {1} = μe. Con una regla también sale: μe = h / b. Pulsa «Otra vez» para repetirlo con otra masa.", { 0: nf(S.ang), 1: nf(Math.tan(S.ang * DEG), 2) }), filas, pieSup);
+        if (S.inclinando) return est(i18n.t("INCLINANDO DESPACIO"), AZUL, i18n.t("La rampa sube 2° por segundo. El rozamiento estático crece igual que Px para sujetar el bloque, hasta llegar a su máximo."), filas, pieSup);
+        if (tiembla()) return est(i18n.t("PASA DEL ÁNGULO LÍMITE"), NARANJA, i18n.t("Px ({0} N) ya supera al rozamiento máximo ({1} N). El bloque tiembla: suéltalo, o mide el ángulo exacto con «Inclinar despacio».", { 0: nf(f.Px), 1: nf(f.frMax) }), filas, pieSup);
+        return est(i18n.t("EN REPOSO · Fr = Px"), VERDE, i18n.t("Mientras esté quieto, el rozamiento vale lo mismo que Px ({0} N), no su máximo. ¿A qué ángulo empezará a deslizar? Ángulo límite: {1}.", { 0: nf(f.Px), 1: limTxt }), filas, pieSup);
     }
     // Subir y bajar
     const fd = f.frDin, Fd = S.Fd, m = S.m;
     const aSube = (Fd - f.Px - fd) / m, aBaja = (Fd - f.Px + fd) / m;
-    const filas = [['Px', 'P · sen α', nf(f.Px, 2) + ' N', k.PX], ['Fr', lisa ? 'sin rozamiento' : 'μd · P · cos α', nf(fd, 2) + ' N', k.FR]];
-    if (Fd > 0) filas.push(['F', 'dinamómetro', nf(Fd, 1) + ' N', k.F]);
-    filas.push(['subiendo', Fd > 0 ? '(F − Px − Fr) / m' : '−(Px + Fr) / m', nf(aSube, 2) + ' m/s²', q.v > 1e-3 ? k.ANG : null]);
-    filas.push(['bajando', Fd > 0 ? '(F − Px + Fr) / m' : '−(Px − Fr) / m', nf(aBaja, 2) + ' m/s²', q.v < -1e-3 ? k.ANG : null]);
-    const pie = 'eje x positivo rampa arriba' + (lisa ? '' : ` · μd = ${sup === 'misterio' && !S.medido.misterio ? '?' : nf(f.ud, 2)}`);
-    if (!S.mov) return est('LISTO PARA LANZAR', AZUL, Fd > 0 ? `El dinamómetro tira con ${nf(Fd)} N rampa arriba. Para subirlo a velocidad constante, F tiene que igualar a Px + Fr = ${nf(f.Px + fd)} N.` : `Se lanzará rampa arriba a ${nf(S.v0)} m/s. ¿Frenará igual al subir que al bajar?`, filas, pie);
+    const filas = [['Px', i18n.t('P · sen α'), nf(f.Px, 2) + ' N', k.PX], ['Fr', lisa ? i18n.t("sin rozamiento") : 'μd · P · cos α', nf(fd, 2) + ' N', k.FR]];
+    if (Fd > 0) filas.push(['F', i18n.t("dinamómetro"), nf(Fd, 1) + ' N', k.F]);
+    filas.push([i18n.t('subiendo'), Fd > 0 ? i18n.t("(F − Px − Fr) / m") : i18n.t("−(Px + Fr) / m"), nf(aSube, 2) + ' m/s²', q.v > 1e-3 ? k.ANG : null]);
+    filas.push([i18n.t('bajando'), Fd > 0 ? i18n.t("(F − Px + Fr) / m") : i18n.t("−(Px − Fr) / m"), nf(aBaja, 2) + ' m/s²', q.v < -1e-3 ? k.ANG : null]);
+    const pie = i18n.t("eje x positivo rampa arriba{0}", { 0: (lisa ? '' : ` · μd = ${sup === 'misterio' && !S.medido.misterio ? '?' : nf(f.ud, 2)}`) });
+    if (!S.mov) return est(i18n.t("LISTO PARA LANZAR"), AZUL, Fd > 0 ? i18n.t("El dinamómetro tira con {0} N rampa arriba. Para subirlo a velocidad constante, F tiene que igualar a Px + Fr = {1} N.", { 0: nf(Fd), 1: nf(f.Px + fd) }) : i18n.t("Se lanzará rampa arriba a {0} m/s. ¿Frenará igual al subir que al bajar?", { 0: nf(S.v0) }), filas, pie);
     const sim = S.mov.sim;
     if (!S.mov.hecho) {
-        if (q.v > 1e-3) return est(Math.abs(q.a) < 0.03 ? 'SUBE A VELOCIDAD CONSTANTE' : 'SUBE · ROZAMIENTO ABAJO', LILA, Math.abs(q.a) < 0.03 ? `La fuerza del dinamómetro (${nf(Fd)} N) iguala a Px + Fr: la suma es cero y la velocidad no cambia (primera ley).` : `Al subir, Px y el rozamiento apuntan rampa abajo y frenan juntos: a = ${nf(q.a, 2)} m/s².`, filas, pie);
-        if (q.v < -1e-3) return est('BAJA · ROZAMIENTO ARRIBA', AZUL, `Ahora el rozamiento apunta rampa arriba, en contra del movimiento. Px (${nf(f.Px)} N) puede con el rozamiento máximo (${nf(f.frMax)} N): a = ${nf(q.a, 2)} m/s².`, filas, pie);
-        return est('PARADO UN INSTANTE', AMARILLO, `Se ha parado. Para saber si vuelve, se compara Px (${nf(f.Px)} N) con el rozamiento estático máximo (${nf(f.frMax)} N).`, filas, pie);
+        if (q.v > 1e-3) return est(Math.abs(q.a) < 0.03 ? i18n.t("SUBE A VELOCIDAD CONSTANTE") : i18n.t("SUBE · ROZAMIENTO ABAJO"), LILA, Math.abs(q.a) < 0.03 ? i18n.t("La fuerza del dinamómetro ({0} N) iguala a Px + Fr: la suma es cero y la velocidad no cambia (primera ley).", { 0: nf(Fd) }) : i18n.t("Al subir, Px y el rozamiento apuntan rampa abajo y frenan juntos: a = {0} m/s².", { 0: nf(q.a, 2) }), filas, pie);
+        if (q.v < -1e-3) return est(i18n.t("BAJA · ROZAMIENTO ARRIBA"), AZUL, i18n.t("Ahora el rozamiento apunta rampa arriba, en contra del movimiento. Px ({0} N) puede con el rozamiento máximo ({1} N): a = {2} m/s².", { 0: nf(f.Px), 1: nf(f.frMax), 2: nf(q.a, 2) }), filas, pie);
+        return est(i18n.t("PARADO UN INSTANTE"), AMARILLO, i18n.t("Se ha parado. Para saber si vuelve, se compara Px ({0} N) con el rozamiento estático máximo ({1} N).", { 0: nf(f.Px), 1: nf(f.frMax) }), filas, pie);
     }
-    if (sim.fin === 'arriba') return est('LLEGA AL TOPE DE ARRIBA', NARANJA, 'Iba tan rápido que ha llegado al final de la rampa. Prueba con menos velocidad para que se pare justo antes.', filas, pie);
-    if (sim.fin === 'abajo') return est('VUELVE ABAJO', AZUL, sim.tParada != null ? `Subió ${nf(sim.sParada - sim.s0, 2)} m en ${nf(sim.tParada, 2)} s y volvió. Al bajar frena menos (${nf(aBaja, 2)} m/s² frente a ${nf(aSube, 2)} m/s²): el rozamiento cambió de sentido.` : 'Ha bajado hasta el tope de abajo.', filas, pie);
-    return est('SE QUEDA ARRIBA', VERDE, `Se paró a ${nf((sim.sParada != null ? sim.sParada : sim.s0) - sim.s0, 2)} m de la salida. Px (${nf(f.Px)} N) no puede con el rozamiento estático máximo (${nf(f.frMax)} N): no vuelve a bajar.`, filas, pie);
+    if (sim.fin === 'arriba') return est(i18n.t("LLEGA AL TOPE DE ARRIBA"), NARANJA, i18n.t("Iba tan rápido que ha llegado al final de la rampa. Prueba con menos velocidad para que se pare justo antes."), filas, pie);
+    if (sim.fin === 'abajo') return est(i18n.t("VUELVE ABAJO"), AZUL, sim.tParada != null ? i18n.t("Subió {0} m en {1} s y volvió. Al bajar frena menos ({2} m/s² frente a {3} m/s²): el rozamiento cambió de sentido.", { 0: nf(sim.sParada - sim.s0, 2), 1: nf(sim.tParada, 2), 2: nf(aBaja, 2), 3: nf(aSube, 2) }) : i18n.t("Ha bajado hasta el tope de abajo."), filas, pie);
+    return est(i18n.t("SE QUEDA ARRIBA"), VERDE, i18n.t("Se paró a {0} m de la salida. Px ({1} N) no puede con el rozamiento estático máximo ({2} N): no vuelve a bajar.", { 0: nf((sim.sParada != null ? sim.sParada : sim.s0) - sim.s0, 2), 1: nf(f.Px), 2: nf(f.frMax) }), filas, pie);
 }
 function dibujarPanel(est) {
     const r = LAY.pan, k = K(), m = LAY.movil;
@@ -616,8 +616,8 @@ function dibujarGrafica(q) {
         const sim = S.mov && S.mov.sim, Tm = sim ? Math.max(1.4, Math.ceil(sim.T * 5) / 5) : 1.4;
         const vmax = Math.max(3, Math.ceil(Math.max(S.v0, ...(sim ? sim.out.map(o => Math.abs(o.v)) : [0])) + 0.01));
         const dx = Tm <= 1.6 ? 0.2 : Tm <= 3.2 ? 0.4 : 1;
-        const zonas = sim && sim.tParada != null ? [[0, sim.tParada, '#ffb38a', 'sube'], [sim.tParada, Tm, '#8fd0ff', sim.fin === 'abajo' ? 'baja' : '']] : [];
-        const g = ejesPapel({ r, tit: 'Velocidad frente al tiempo', x0: 0, x1: Tm, dx, y0: -vmax, y1: vmax, dy: vmax > 4 ? 2 : 1, uy: 'v (m/s)', fx: (v) => v > Tm - dx / 2 ? 't (s)' : nf(v, dx < 1 ? 1 : 0).replace(/,0$/, ''), zonas });
+        const zonas = sim && sim.tParada != null ? [[0, sim.tParada, '#ffb38a', i18n.t('sube')], [sim.tParada, Tm, '#8fd0ff', sim.fin === 'abajo' ? i18n.t('baja') : '']] : [];
+        const g = ejesPapel({ r, tit: i18n.t("Velocidad frente al tiempo"), x0: 0, x1: Tm, dx, y0: -vmax, y1: vmax, dy: vmax > 4 ? 2 : 1, uy: 'v (m/s)', fx: (v) => v > Tm - dx / 2 ? 't (s)' : nf(v, dx < 1 ? 1 : 0).replace(/,0$/, ''), zonas });
         if (sim) {
             const t1 = S.mov.t, cV = CONTRASTE() ? '#34e3a8' : '#13895f';
             if (t1 > 0) curva(g, (t) => muestra(sim, t).v, 0, t1, cV, { w: 3.6 });
@@ -625,46 +625,46 @@ function dibujarGrafica(q) {
             circ_(g.X(t1), g.Y(q.v), 6, { f: CO.V, s: INK, sw: 2 });
             if (sim.tParada != null && t1 > sim.tParada + 0.15 && sim.fin === 'abajo' && !m) {
                 const aS = muestra(sim, sim.tParada / 2).a, aB = muestra(sim, sim.tParada + 0.05).a;
-                T(g.X(0.03), g.Y(-vmax * 0.45), 'pendiente ' + nf(aS, 2), { fs: 15, w: 700, c: ink, sys: true });
-                T(g.X(Math.min(Tm * 0.62, sim.tParada + 0.1)), g.Y(-vmax * 0.8), 'pendiente ' + nf(aB, 2), { fs: 15, w: 700, c: ink, sys: true });
+                T(g.X(0.03), g.Y(-vmax * 0.45), i18n.t("pendiente {0}", { 0: nf(aS, 2) }), { fs: 15, w: 700, c: ink, sys: true });
+                T(g.X(Math.min(Tm * 0.62, sim.tParada + 0.1)), g.Y(-vmax * 0.8), i18n.t("pendiente {0}", { 0: nf(aB, 2) }), { fs: 15, w: 700, c: ink, sys: true });
             }
-        } else T(g.X(Tm / 2), g.Y(vmax * 0.5), 'Pulsa «Lanzar» y mira cómo cambia v', { fs: 16, w: 600, a: 'middle', c: ink, sys: true });
+        } else T(g.X(Tm / 2), g.Y(vmax * 0.5), i18n.t("Pulsa «Lanzar» y mira cómo cambia v"), { fs: 16, w: 600, a: 'middle', c: ink, sys: true });
         if (!m) botonAmpliar(r.x + r.w - 40, r.y + 8, S.grande);
         return;
     }
     const P0 = f.P, y1 = Math.ceil(P0 * 1.15 / 5) * 5, dy = y1 <= 30 ? 5 : y1 <= 60 ? 10 : 20;
     const fx = (v) => v + '°';
     if (S.modo === 'descomponer') {
-        const g = ejesPapel({ r, tit: 'Componentes del peso frente al ángulo', x0: 0, x1: 90, dx: 15, y0: 0, y1, dy, uy: 'F (N)', fx });
+        const g = ejesPapel({ r, tit: i18n.t("Componentes del peso frente al ángulo"), x0: 0, x1: 90, dx: 15, y0: 0, y1, dy, uy: 'F (N)', fx });
         GEO_G = g;
         curva(g, () => P0, 0, 90, cSal, { disc: 1, w: 2.4 });
         T(g.X(52), g.Y(P0) - 9, 'P = ' + nf(P0) + ' N', { fs: 15, w: 700, a: 'middle', c: cSal, sys: true });
         curva(g, (t) => P0 * Math.sin(t * DEG), 0, 90, cRojo);
         curva(g, (t) => P0 * Math.cos(t * DEG), 0, 90, cAzul);
-        T(g.X(20) + 6, g.Y(P0 * Math.sin(20 * DEG)) + 24, 'Px = P · sen α', { fs: 15, w: 700, c: cRojo, sys: true });
-        T(g.X(m ? 58 : 70) + 8, g.Y(P0 * Math.cos((m ? 58 : 70) * DEG)) - 8, 'Py = P · cos α', { fs: 15, w: 700, c: cAzul, sys: true });
+        T(g.X(20) + 6, g.Y(P0 * Math.sin(20 * DEG)) + 24, i18n.t("Px = P · sen α"), { fs: 15, w: 700, c: cRojo, sys: true });
+        T(g.X(m ? 58 : 70) + 8, g.Y(P0 * Math.cos((m ? 58 : 70) * DEG)) - 8, i18n.t("Py = P · cos α"), { fs: 15, w: 700, c: cAzul, sys: true });
         circ_(g.X(45), g.Y(P0 * Math.SQRT1_2), 7, { f: CO.ANG, s: INK, sw: 2.2 });
         forma(`M${g.X(45)} ${g.Y(P0 * Math.SQRT1_2) + 8}V${g.B}`, { s: '#8a6a00', sw: 1.6, dash: [4, 4] });
-        if (!m) T(g.X(46.5), g.Y(0) - 8, 'a 45° son iguales', { fs: 15, w: 700, c: ink, sys: true });
+        if (!m) T(g.X(46.5), g.Y(0) - 8, i18n.t("a 45° son iguales"), { fs: 15, w: 700, c: ink, sys: true });
         const xc = g.X(S.ang);
         forma(`M${xc} ${g.Tp - 4}V${g.B}`, { s: CO.cyan, sw: 2.6 });
         circ_(xc, g.Y(f.Px), 6, { f: CO.PX, s: INK, sw: 2 });
         circ_(xc, g.Y(f.Py), 6, { f: CO.PY, s: INK, sw: 2 });
     } else {
         const lim = anguloLimite(S.sup), oculto = S.sup === 'misterio' && !S.medido.misterio, lisa = S.sup === 'lisa';
-        const zonas = oculto ? [] : [[0, lim, '#34e3a8', lisa ? '' : 'no desliza'], [lim, 90, '#ff9f40', 'desliza']];
-        const g = ejesPapel({ r, tit: '¿Gana Px o el rozamiento máximo?', x0: 0, x1: 90, dx: 15, y0: 0, y1, dy, uy: 'F (N)', fx, zonas });
+        const zonas = oculto ? [] : [[0, lim, '#34e3a8', lisa ? '' : i18n.t("no desliza")], [lim, 90, '#ff9f40', i18n.t('desliza')]];
+        const g = ejesPapel({ r, tit: i18n.t("¿Gana Px o el rozamiento máximo?"), x0: 0, x1: 90, dx: 15, y0: 0, y1, dy, uy: 'F (N)', fx, zonas });
         GEO_G = g;
         curva(g, (t) => P0 * Math.sin(t * DEG), 0, 90, cRojo);
-        T(g.X(m ? 50 : 58), g.Y(P0 * Math.sin((m ? 50 : 58) * DEG)) - 10, 'Px = P · sen α', { fs: 15, w: 700, a: 'end', c: cRojo, sys: true });
-        if (oculto) T(g.X(46), g.Y(y1 * 0.12), 'Fr máx = ? · mide el ángulo límite', { fs: 15, w: 700, c: cNar, sys: true });
+        T(g.X(m ? 50 : 58), g.Y(P0 * Math.sin((m ? 50 : 58) * DEG)) - 10, i18n.t("Px = P · sen α"), { fs: 15, w: 700, a: 'end', c: cRojo, sys: true });
+        if (oculto) T(g.X(46), g.Y(y1 * 0.12), i18n.t("Fr máx = ? · mide el ángulo límite"), { fs: 15, w: 700, c: cNar, sys: true });
         else if (!lisa) {
             curva(g, (t) => f.ue * P0 * Math.cos(t * DEG), 0, 90, cNar);
-            T(g.X(m ? 8 : 40), g.Y(f.ue * P0 * Math.cos((m ? 8 : 40) * DEG)) + 24, 'Fr máx = μe · P · cos α', { fs: 15, w: 700, c: cNar, sys: true });
+            T(g.X(m ? 8 : 40), g.Y(f.ue * P0 * Math.cos((m ? 8 : 40) * DEG)) + 24, i18n.t("Fr máx = μe · P · cos α"), { fs: 15, w: 700, c: cNar, sys: true });
             const yc = P0 * Math.sin(lim * DEG);
             circ_(g.X(lim), g.Y(yc), 7, { f: CO.ANG, s: INK, sw: 2.2 });
             T(g.X(lim) + 12, g.Y(yc) + 20, nf(lim) + '°', { fs: 15, w: 700, c: ink, sys: true });
-            if (!m) { T(g.X(89), g.Y(y1 * 0.42), 'con otra masa, las dos curvas', { fs: 15, a: 'end', c: ink, sys: true }); T(g.X(89), g.Y(y1 * 0.42) + 19, 'cambian igual: mismo cruce', { fs: 15, a: 'end', c: ink, sys: true }); }
+            if (!m) { T(g.X(89), g.Y(y1 * 0.42), i18n.t("con otra masa, las dos curvas"), { fs: 15, a: 'end', c: ink, sys: true }); T(g.X(89), g.Y(y1 * 0.42) + 19, i18n.t("cambian igual: mismo cruce"), { fs: 15, a: 'end', c: ink, sys: true }); }
         }
         const xc = g.X(S.ang);
         forma(`M${xc} ${g.Tp - 4}V${g.B}`, { s: CO.cyan, sw: 2.6 });
@@ -687,30 +687,30 @@ function actualizarUI(suave) {
     const sl = $('sl-ang'), ia = $('in-ang'), angR = Math.round(S.ang * 10) / 10;
     sl.value = String(Math.round(S.ang * 2) / 2);
     sl.style.setProperty('--pct', (S.ang / 90 * 100) + '%');
-    if (document.activeElement !== ia) ia.value = String(angR).replace('.', ',');
+    if (document.activeElement !== ia) ia.value = String(angR).replace('.', i18n.lang === 'en' ? '.' : ',');
     const asaEl = $('asa');
-    asaEl.setAttribute('aria-valuenow', String(angR)); asaEl.setAttribute('aria-valuetext', nf(S.ang) + ' grados');
+    asaEl.setAttribute('aria-valuenow', String(angR)); asaEl.setAttribute('aria-valuetext', i18n.t("{0} grados", { 0: nf(S.ang) }));
     $('sl-masa').value = String(S.m); $('val-masa').textContent = nf(S.m) + ' kg';
     $('sl-v0').value = String(S.v0); $('val-v0').textContent = nf(S.v0) + ' m/s';
     $('sl-f').value = String(S.Fd); $('val-f').textContent = (S.Fd ? nf(S.Fd) : '0') + ' N';
     // acción
     const ba = $('btn-accion'), f = fAct();
     let txt = '', dis = false;
-    if (S.modo === 'descomponer') txt = S.mov ? '↺ Volver a ponerlo' : '▶ Soltar el bloque';
+    if (S.modo === 'descomponer') txt = S.mov ? i18n.t("↺ Volver a ponerlo") : i18n.t("▶ Soltar el bloque");
     else if (S.modo === 'desliza') {
-        if (S.mov) txt = '↺ Otra vez';
+        if (S.mov) txt = i18n.t("↺ Otra vez");
         else if (S.inclinando) txt = '■ Parar';
-        else if (tiembla()) txt = '▶ Soltar el bloque';
-        else txt = '▶ Inclinar despacio';
+        else if (tiembla()) txt = i18n.t("▶ Soltar el bloque");
+        else txt = i18n.t("▶ Inclinar despacio");
         dis = S.sup === 'lisa' && !S.mov && !tiembla();
-    } else txt = S.mov ? '↺ Lanzar otra vez' : (S.v0 > 0 ? '▶ Lanzar' : '▶ Tirar');
+    } else txt = S.mov ? i18n.t("↺ Lanzar otra vez") : (S.v0 > 0 ? i18n.t('▶ Lanzar') : i18n.t('▶ Tirar'));
     ba.querySelector('.txt-accion').textContent = txt;
     ba.disabled = dis;
     ba.classList.toggle('activo', !!S.inclinando || tiembla());
     $('btn-porque').hidden = S.modo === 'subir' || (LAY && LAY.movil && false);
     $('btn-ampliar').hidden = LAY && LAY.movil;
     $('btn-ampliar').setAttribute('aria-pressed', String(S.grande));
-    $('btn-ampliar').setAttribute('aria-label', S.grande ? 'Reducir la gráfica' : 'Ampliar la gráfica');
+    $('btn-ampliar').setAttribute('aria-label', S.grande ? i18n.t("Reducir la gráfica") : i18n.t("Ampliar la gráfica"));
     $('mandos').hidden = S.grande && !(LAY && LAY.movil);
     $('btn-porque').style.visibility = S.grande ? 'hidden' : '';
     // retos de ángulo
@@ -722,9 +722,9 @@ function actualizarUI(suave) {
 let fraseHecha = '';
 function escribirFrase() {
     let a, b;
-    if (S.modo === 'descomponer') { a = 'Inclina la rampa y mira cómo se <strong>reparte el peso</strong>: Px = P · sen α, Py = P · cos α'; b = 'casos límite: a 0°, N = P; a 90°, Px = P (caída libre)'; }
-    else if (S.modo === 'desliza') { a = '<strong>¿A qué ángulo empieza a deslizar?</strong> Inclina despacio y apunta α'; b = 'en el ángulo límite, tan α = μe: así se mide el rozamiento en el laboratorio'; }
-    else { a = '<strong>Lánzalo rampa arriba</strong>: ¿frena igual al subir que al bajar?'; b = 'el rozamiento va siempre en contra del movimiento; arriba cambia de sentido'; }
+    if (S.modo === 'descomponer') { a = i18n.t("Inclina la rampa y mira cómo se <strong>reparte el peso</strong>: Px = P · sen α, Py = P · cos α"); b = i18n.t("casos límite: a 0°, N = P; a 90°, Px = P (caída libre)"); }
+    else if (S.modo === 'desliza') { a = i18n.t("<strong>¿A qué ángulo empieza a deslizar?</strong> Inclina despacio y apunta α"); b = i18n.t("en el ángulo límite, tan α = μe: así se mide el rozamiento en el laboratorio"); }
+    else { a = i18n.t("<strong>Lánzalo rampa arriba</strong>: ¿frena igual al subir que al bajar?"); b = i18n.t("el rozamiento va siempre en contra del movimiento; arriba cambia de sentido"); }
     const h = `${a}<br><em>${b}</em>`;
     if (h !== fraseHecha) { $('frase').innerHTML = h; fraseHecha = h; }
 }
@@ -822,8 +822,8 @@ function iniciarPuntero() {
     });
     const fin = () => { if (S.arr) { S.arr = false; S.ang0 = null; actualizarUI(); } arrGraf = false; };
     cc.addEventListener('pointerup', fin); cc.addEventListener('pointercancel', fin);
-    // en la zona de la rampa, el arrastre no desplaza la página en el móvil
-    cc.addEventListener('touchstart', (e) => { const t = e.touches[0], p = puntoLienzo(t); if (p && cercaAsa(p)) e.preventDefault(); }, { passive: false });
+    // en la zona de la rampa y de la gráfica, el arrastre no desplaza la página en el móvil
+    cc.addEventListener('touchstart', (e) => { const t = e.touches[0], p = puntoLienzo(t); if (p && (cercaAsa(p) || enGrafica(p) != null)) e.preventDefault(); }, { passive: false });
 }
 
 function iniciarEventos() {
@@ -833,7 +833,7 @@ function iniciarEventos() {
     $('sw-desc').addEventListener('click', () => { S.desc = !S.desc; actualizarUI(); });
     $('btn-accion').addEventListener('click', accion);
     $('btn-ampliar').addEventListener('click', () => ampliarGrafica(!S.grande));
-    $('btn-porque').addEventListener('click', () => { S.porque = { t0: millis() }; RETOS_ESCENA.hecho('porque'); anunciar({ tag: 'porque' + Date.now(), txt: 'El ángulo de la rampa gira 90°: el suelo pasa a la dirección del peso y la rampa a la de Py. Lados perpendiculares, mismo ángulo α.' }); despertar(); });
+    $('btn-porque').addEventListener('click', () => { S.porque = { t0: millis() }; RETOS_ESCENA.hecho('porque'); anunciar({ tag: 'porque' + Date.now(), txt: i18n.t("El ángulo de la rampa gira 90°: el suelo pasa a la dirección del peso y la rampa a la de Py. Lados perpendiculares, mismo ángulo α.") }); despertar(); });
     $('sl-ang').addEventListener('input', (e) => fijarAngulo(parseFloat(e.target.value)));
     const ia = $('in-ang');
     const leerIa = () => { const v = parseFloat(String(ia.value).replace(',', '.')); if (isFinite(v)) fijarAngulo(Math.round(v * 10) / 10); };
@@ -860,7 +860,7 @@ function iniciarEventos() {
     document.querySelectorAll('[data-reenvia]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); $(b.dataset.reenvia).click(); }));
     iniciarTransporte({ hueco: '#transporte', ritmos: [1, 0.5, 0.25], alCambiar: () => { actualizarUI(); despertar(); } });
     iniciarEnlaceClase({ ruta: 'plano-inclinado', parametros: parametrosClase, nota: notaClase });
-    ayudaTeclado('panel-ayuda', ['← →: inclinar la rampa medio grado (con Mayús, 5°)', '↑ ↓: masa del bloque', 'D: descomponer el peso', 'Intro: el botón de acción (soltar, inclinar despacio, lanzar)']);
+    ayudaTeclado('panel-ayuda', [i18n.t("← →: inclinar la rampa medio grado (con Mayús, 5°)"), i18n.t("↑ ↓: masa del bloque"), i18n.t("D: descomponer el peso"), i18n.t("Intro: el botón de acción (soltar, inclinar despacio, lanzar)")]);
     document.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || focoEscribe(e)) return;
         if (e.key === 'Escape' && S.grande) { ampliarGrafica(false); return; }
@@ -902,7 +902,7 @@ function parametrosClase(p) {
     if (!S.desc) p.set('descomponer', '0');
 }
 function notaClase(partes) {
-    const mods = { descomponer: 'Descomponer el peso', desliza: '¿Cuándo desliza?', subir: 'Subir y bajar' };
+    const mods = { descomponer: i18n.t("Descomponer el peso"), desliza: i18n.t("¿Cuándo desliza?"), subir: i18n.t("Subir y bajar") };
     partes.push(`${mods[S.modo]} a ${nf(S.ang)}°, ${nomSup()}, ${nf(S.m)} kg`);
 }
 function aplicarUrl() {
