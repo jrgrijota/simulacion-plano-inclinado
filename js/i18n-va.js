@@ -220,5 +220,7 @@ window.I18N_VA = {
   "(0 a {t} s)": "(de 0 a {t} s)",
   "(desde {t} s)": "(des de {t} s)",
   "sube": "puja",
-  "baja": "baixa"
+  "baja": "baixa",
+  "Qué se ve": "Què es veu",
+  "Ocultar": "Amaga"
 };

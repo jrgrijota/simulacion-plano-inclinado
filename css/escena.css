@@ -20,7 +20,7 @@ body .barra-sus { min-height: 54px; gap: 10px 12px; flex-wrap: wrap; }
 .barra-sus .carril .punto-misterio { display: inline-flex; align-items: center; justify-content: center; font: 700 10px system-ui, sans-serif; color: #fff; }
 body .barra-sus .sus-info { margin: 0 0 0 4px; font-size: .95rem; line-height: 1.25; min-width: 150px; flex: 1 1 300px; }
 body .barra-sus .sus-info strong { font-weight: 600; font-size: 1.02rem; color: var(--title); }
-body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(--muted); }
+body .barra-sus .sus-info em { font-style: normal; font-size: .94rem; color: var(--muted); }
 .acciones-sim { display: flex; gap: 12px; margin-left: auto; }
 .acciones-sim .boton-accion { min-width: 244px; color: var(--accent) !important; font-size: 1.02rem; }
 .acciones-sim .boton-accion:disabled { opacity: .45; cursor: default; }
@@ -78,7 +78,7 @@ body.theme-light .valor-f, body.theme-marca .valor-f { color: #b0287f !important
 .imanes .iman-fin { left: auto; right: 0; }
 .imanes .iman {
     position: absolute; left: calc(var(--u) * 12 + (100% - var(--u) * 24) * var(--k, 0)); top: 0; transform: translateX(-50%);
-    height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 6); border-radius: calc(var(--u) * 12);
+    height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 4); border-radius: calc(var(--u) * 12);
     border: 1px solid var(--line); background: var(--hundido); color: var(--title); cursor: pointer;
     font: 600 calc(var(--u) * var(--l15)) system-ui, sans-serif; line-height: 1;
 }
@@ -90,7 +90,9 @@ body.theme-light .valor-f, body.theme-marca .valor-f { color: #b0287f !important
 .fila-sw { display: flex; align-items: center; gap: calc(var(--u) * 12); }
 .fila-sw .ejes-lab { margin-left: auto; color: var(--muted); font-size: calc(var(--u) * var(--l15-5)); }
 .fila-sw .carril.ejes { height: calc(var(--u) * 40); }
-.fila-sw .carril.ejes .carril-btn { font-size: calc(var(--u) * var(--l15)); padding: 0 calc(var(--u) * 8); }
+.fila-sw .carril.ejes .carril-btn { font-size: calc(var(--u) * var(--l15)); padding: 0 calc(var(--u) * 5); }
+/* con la letra a 15 px reales la fila no cabía: el interruptor va en dos líneas */
+.fila-sw #sw-desc { white-space: normal; text-align: left; line-height: 1.1; max-width: calc(var(--u) * 175); }
 .fila-tiempo .nota-mando { white-space: nowrap; }
 .fila-tiempo { display: flex; align-items: center; gap: calc(var(--u) * 18); margin-top: calc(var(--u) * 2); }
 .fila-tiempo .transporte { gap: calc(var(--u) * 6); }
@@ -98,7 +100,7 @@ body.theme-light .valor-f, body.theme-marca .valor-f { color: #b0287f !important
 .fila-tiempo .transporte .boton-paso { width: calc(var(--u) * 40); min-width: 0; }
 .fila-tiempo .transporte .boton-play { min-width: calc(var(--u) * 104); }
 .fila-tiempo .transporte .carril.ritmo { height: calc(var(--u) * 38); }
-.fila-tiempo .transporte .carril-btn { min-width: calc(var(--u) * 38); font-size: calc(var(--u) * 17); }
+.fila-tiempo .transporte .carril-btn { min-width: calc(var(--u) * 38); font-size: calc(var(--u) * var(--l17)); }
 body.modo-subir #mandos .slider-bounds { display: none; }
 
 /* ── Asa del extremo alto de la rampa (el dibujo va en el lienzo; esto es para el teclado) ── */
