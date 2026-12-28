@@ -221,5 +221,9 @@ window.I18N_CA = {
   "sube": "puja",
   "baja": "baixa",
   "Qué se ve": "Què es veu",
+  "Experimento": "Experiment",
+  "Triángulos": "Triangles",
+  "Explicación": "Explicació",
+  "Gráfica": "Gràfica",
   "Ocultar": "Amaga"
 };

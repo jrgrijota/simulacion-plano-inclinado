@@ -219,5 +219,9 @@ window.I18N_GL = {
   "sube": "sobe",
   "baja": "baixa",
   "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Triángulos": "Triángulos",
+  "Explicación": "Explicación",
+  "Gráfica": "Gráfica",
   "Ocultar": "Agochar"
 };

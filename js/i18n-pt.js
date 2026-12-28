@@ -226,5 +226,9 @@ window.I18N_PT = {
   "sube": "sobe",
   "baja": "baixa",
   "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Triángulos": "Triângulos",
+  "Explicación": "Explicação",
+  "Gráfica": "Gráfico",
   "Ocultar": "Ocultar"
 };

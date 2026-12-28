@@ -225,5 +225,9 @@ window.I18N_EN = {
   "sube": "up",
   "baja": "down",
   "Qué se ve": "What you see",
+  "Experimento": "Experiment",
+  "Triángulos": "Triangles",
+  "Explicación": "Explanation",
+  "Gráfica": "Graph",
   "Ocultar": "Hide"
 };

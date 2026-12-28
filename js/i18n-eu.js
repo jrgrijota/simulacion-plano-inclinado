@@ -221,5 +221,9 @@ window.I18N_EU = {
   "sube": "igo",
   "baja": "jaitsi",
   "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Triángulos": "Triangeluak",
+  "Explicación": "Azalpena",
+  "Gráfica": "Grafikoa",
   "Ocultar": "Ezkutatu"
 };

@@ -167,3 +167,18 @@ body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px;
     .fila-tiempo .transporte .boton-play { min-width: calc(var(--u) * 40); width: calc(var(--u) * 44); padding: 0; }
     .fila-tiempo .transporte .boton-play .txt-l { display: none; }
 }
+
+/* ── Móvil girado (escena-comun v1.7): los mandos de debajo de la escena, en la columna izquierda ── */
+body.con-vistas .marca-sim h1 { white-space: normal; }
+.mandos-al-lado .mandos-lienzo { display: flex !important; flex-direction: column !important; align-items: stretch; gap: 12px; height: auto !important; }
+.mandos-al-lado .mandos-lienzo > div { width: 100% !important; min-width: 0; margin: 0 !important; padding: 0 !important; }
+.mandos-al-lado .mandos-lienzo > div + div::before { display: none; }
+.mandos-al-lado .tres-sl, .mandos-al-lado .bloque-sw, .mandos-al-lado .bloque-botones { display: flex !important; flex-direction: column !important; align-items: stretch; gap: 8px; }
+.mandos-al-lado .chips-ej { display: flex; flex-wrap: wrap; gap: 6px; }
+.mandos-al-lado .chip-ej { flex: 1 1 40%; }
+.mandos-al-lado .mandos-lienzo div { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.mandos-al-lado .mandos-lienzo button, .mandos-al-lado .mandos-lienzo label { max-width: 100%; white-space: normal; text-align: left; }
+.mandos-al-lado .interruptor { width: 100% !important; justify-content: flex-start; }
+.mandos-al-lado .mandos-lienzo div > button:not(.interruptor) { flex: 1 1 auto; justify-content: center; text-align: center; }
+.mandos-al-lado .mandos-lienzo .carril { height: auto !important; }
+.mandos-al-lado .mandos-lienzo .carril .carril-btn { height: auto; min-height: 34px; }
