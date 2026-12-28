@@ -818,7 +818,7 @@ function iniciarPuntero() {
         const p = puntoLienzo(e); if (!p) return;
         if (S.arr) { fijarAngulo(angDe(p), { iman: true }); despertar(); }
         else if (arrGraf) { const g = enGrafica(p); if (g != null) fijarAngulo(g, { iman: true }); }
-        else cc.style.cursor = cercaAsa(p) ? 'grab' : enGrafica(p) != null ? 'col-resize' : 'default';
+        else cc.style.cursor = cercaAsa(p) ? 'pointer' : enGrafica(p) != null ? 'col-resize' : 'default';
     });
     const fin = () => { if (S.arr) { S.arr = false; S.ang0 = null; actualizarUI(); } arrGraf = false; };
     cc.addEventListener('pointerup', fin); cc.addEventListener('pointercancel', fin);
