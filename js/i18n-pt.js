@@ -224,5 +224,11 @@ window.I18N_PT = {
   "(0 a {t} s)": "(0 a {t} s)",
   "(desde {t} s)": "(desde {t} s)",
   "sube": "sobe",
-  "baja": "baixa"
+  "baja": "baixa",
+  "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Triángulos": "Triângulos",
+  "Explicación": "Explicação",
+  "Gráfica": "Gráfico",
+  "Ocultar": "Ocultar"
 };

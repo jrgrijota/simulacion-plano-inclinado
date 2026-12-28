@@ -219,11 +219,14 @@ function dibujarRampa(q) {
         const xs = 20 + anchoT(i18n.t("La rampa"), { fs: fz(18), w: 700 }) + 14;
         T(xs, 32 * (m ? 1.1 : 1), sub, { fs: fz(15), c: k.mut, sys: true });
         if (!m) {
-            const xe = xs + anchoT(sub, { fs: 15, sys: true }) + 16, lb = 10 * kF;
-            T(xe, 32, i18n.t('escala'), { fs: 15, c: k.mut, sys: true });
+            // escala de las fuerzas junto al título; si con la letra agrandada choca con las lecturas α / tan α, baja bajo la leyenda
+            let xe = xs + anchoT(sub, { fs: 15, sys: true }) + 16, ye = 32; const lb = 10 * kF;
+            const anchoEsc = anchoT(i18n.t('escala'), { fs: 15, sys: true }) + 8 + lb + 6 + anchoT('10 N', { fs: 15, w: 600, sys: true });
+            if (S.modo !== 'subir' && xe + anchoEsc > AW - 162) { xe = 20; ye = 116; }
+            T(xe, ye, i18n.t('escala'), { fs: 15, c: k.mut, sys: true });
             const xb = xe + anchoT(i18n.t('escala'), { fs: 15, sys: true }) + 8;
-            forma(`M${xb} 27H${xb + lb}M${xb} 22V32M${xb + lb} 22V32`, { s: k.txt, sw: 2 });
-            T(xb + lb + 6, 32, '10 N', { fs: 15, w: 600, c: k.txt, sys: true });
+            forma(`M${xb} ${ye - 5}H${xb + lb}M${xb} ${ye - 10}V${ye}M${xb + lb} ${ye - 10}V${ye}`, { s: k.txt, sw: 2 });
+            T(xb + lb + 6, ye, '10 N', { fs: 15, w: 600, c: k.txt, sys: true });
         }
         // leyenda: las componentes con su nombre largo (los demás vectores llevan rótulo)
         const yL = m ? 76 : 62;
@@ -360,15 +363,25 @@ function asa(rp, a) {
     }
 }
 
+// Parte un texto en líneas que quepan en w (medido con la letra que se ve de verdad, ya agrandada)
+function lineasAncho(s, o, w) {
+    const out = []; let l = '';
+    for (const p of String(s).split(' ')) { const t = l ? l + ' ' + p : p; if (l && anchoT(t, o) > w) { out.push(l); l = p; } else l = t; }
+    if (l) out.push(l);
+    return out;
+}
+
 // ═════════ DOS TRIÁNGULOS SEMEJANTES (columna 2, modos 1 y 2) ═════════
 function dibujarTriangulos(q) {
     const r = LAY.tri, k = K(), a = S.ang * DEG, sa = Math.sin(a), ca = Math.cos(a), f = q.f;
     tarjetaE(r.x, r.y, r.w, r.h);
     grupo({ x: r.x + r.dx, y: r.y }, () => {
         const LW = 330;
-        T(18, 32, i18n.t("Dos triángulos semejantes"), { fs: 18, w: 700, c: k.txt });
-        T(18, 54, S.modo === 'desliza' ? i18n.t("la tangente sale de los dos") : i18n.t("la rampa y el peso: mismos ángulos"), { fs: 15, c: k.mut, sys: true });
-        if (!OSC()) grupo({ x: -r.dx }, () => ventana(8, 64, r.w - 16, 214));
+        // con la letra a 15 px reales el subtítulo puede no caber: entonces va en dos líneas y la ventana baja un poco
+        const oSub = { fs: 15, c: k.mut, sys: true }, lSub = lineasAncho(S.modo === 'desliza' ? i18n.t("la tangente sale de los dos") : i18n.t("la rampa y el peso: mismos ángulos"), oSub, r.w - r.dx - 30), dosL = lSub.length > 1;
+        T(18, dosL ? 28 : 32, i18n.t("Dos triángulos semejantes"), { fs: 18, w: 700, c: k.txt });
+        lSub.slice(0, 2).forEach((l, i) => T(18, (dosL ? 49 : 54) + i * 20, l, oSub));
+        if (!OSC()) grupo({ x: -r.dx }, () => ventana(8, dosL ? 78 : 64, r.w - 16, dosL ? 200 : 214));
         // triángulo de la rampa (L = 150)
         const Lr = 150, ax = 26, ay = 210, bx = ax + Lr * ca, hy = ay - Lr * sa;
         const giro = porqueU();
@@ -559,20 +572,28 @@ function dibujarPanel(est) {
     const fs = m ? 15 : 17.5, lead = m ? 21 : 25;
     textFont(THEME.fun ? 'Fredoka' : FUENTE_TEXTO); textSize(fs); textStyle(NORMAL);
     const lineas = partirLineas(est.msg, r.w - 44);
+    // el pie puede no caber en una línea con la letra a 15 px reales: se parte hacia arriba,
+    // y si entonces pisaría la tabla, se aprietan las filas y el interlineado
+    const oPie = { fs: 15, c: k.mut, sys: true }, lPie = lineasAncho(est.pie, oPie, r.w - 44);
+    const pieTop = r.y + r.h - 20 - (lPie.length - 1) * 21 - 22, nF = est.filas.length;
+    let ld = lead, paso = 31;
+    const fin = () => r.y + 86 + lineas.length * ld + 26 + (nF - 1) * paso + 8;
+    while (fin() > pieTop && paso > 26) paso -= 1;
+    while (fin() > pieTop && ld > fs + 3) ld -= 0.5;
     let y = r.y + 86;
-    lineas.forEach((l, i) => T(x, y + i * lead, l, { fs, w: 500, c: k.txt }));
-    y += lineas.length * lead - 8;
+    lineas.forEach((l, i) => T(x, y + i * ld, l, { fs, w: 500, c: k.txt }));
+    y += lineas.length * ld - 8;
     forma(`M${x} ${y}H${r.x + r.w - 22}`, { s: k.sep, sw: 1.4 });
     y += 8;
     est.filas.forEach((f, i) => {
-        const yy = y + 26 + i * 31;
-        if (f[3]) rect_(x - 8, yy - 21, r.w - 28, 29, 8, { f: f[3], fo: 0.14 });
+        const yy = y + 26 + i * paso;
+        if (f[3]) rect_(x - 8, yy - 21, r.w - 28, paso - 2, 8, { f: f[3], fo: 0.14 });
         const anchoNom = Math.max(64, anchoT(f[0], { fs: 16, w: 700 }) + 12);
         T(x, yy, f[0], { fs: 16, w: 700, c: f[3] || k.txt });
         T(x + anchoNom, yy, f[1], { fs: 16, c: k.mut, sys: true });
         T(r.x + r.w - 24, yy, f[2], { fs: 17, w: 700, a: 'end', c: f[3] || k.txt });
     });
-    T(x, r.y + r.h - 20, est.pie, { fs: 15, c: k.mut, sys: true });
+    lPie.forEach((l, i) => T(x, r.y + r.h - 20 - (lPie.length - 1 - i) * 21, l, oPie));
 }
 function dibujarFondoMandos() { const r = LAY.man; tarjetaE(r.x, r.y, r.w, r.h); }
 
@@ -818,7 +839,7 @@ function iniciarPuntero() {
         const p = puntoLienzo(e); if (!p) return;
         if (S.arr) { fijarAngulo(angDe(p), { iman: true }); despertar(); }
         else if (arrGraf) { const g = enGrafica(p); if (g != null) fijarAngulo(g, { iman: true }); }
-        else cc.style.cursor = cercaAsa(p) ? 'grab' : enGrafica(p) != null ? 'col-resize' : 'default';
+        else cc.style.cursor = cercaAsa(p) ? 'pointer' : enGrafica(p) != null ? 'col-resize' : 'default';
     });
     const fin = () => { if (S.arr) { S.arr = false; S.ang0 = null; actualizarUI(); } arrGraf = false; };
     cc.addEventListener('pointerup', fin); cc.addEventListener('pointercancel', fin);
@@ -943,3 +964,14 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+const MANDOS_LADO = ['mandos'];   // en el móvil girado, los mandos de debajo de la escena van a la columna izquierda
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 606, h: 440, mandos: MANDOS_LADO },
+    { nombre: 'Triángulos', x: 604, y: 0, w: 346, h: 440, mandos: MANDOS_LADO },
+    { nombre: 'Explicación', x: 950, y: 0, w: 380, h: 440, mandos: MANDOS_LADO },
+    { nombre: 'Gráfica', x: 604, y: 440, w: 726, h: 240, mandos: MANDOS_LADO },
+];

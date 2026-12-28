@@ -219,5 +219,11 @@ window.I18N_EU = {
   "(0 a {t} s)": "(0tik {t} s-ra)",
   "(desde {t} s)": "({t} s-tik)",
   "sube": "igo",
-  "baja": "jaitsi"
+  "baja": "jaitsi",
+  "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Triángulos": "Triangeluak",
+  "Explicación": "Azalpena",
+  "Gráfica": "Grafikoa",
+  "Ocultar": "Ezkutatu"
 };
